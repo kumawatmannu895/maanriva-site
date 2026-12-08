@@ -3,177 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAANRIVA | Jaipur's First 30-Second Property Reels Showroom (0% Brokerage)</title>
-  <meta name="description" content="Explore Jaipur real estate through 30-second verified property reels. Mansarovar, Vaishali Nagar, Tonk Road, Ajmer Road & Jagatpura. Clear Lac & Cr prices, 0% brokerage." />
+  <title>MAANRIVA | Swadeshi Digital Showroom — Jaipur 30s Property Reels</title>
   <style>
-    :root {
-      --bg-dark: #061326;
-      --navy-card: #0c213f;
-      --gold: #f5c542;
-      --accent: #38bdf8;
-      --green: #16a34a;
-      --text-light: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-dark: rgba(255, 255, 255, 0.12);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Roboto, sans-serif; scroll-behavior: smooth; }
-    body { background: var(--bg-dark); color: var(--text-light); overflow-x: hidden; }
+    body { background: #061326; color: #f8fafc; overflow-x: hidden; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(6, 19, 38, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.12); padding: 14px 24px; }
+    .nav { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; }
+    .mark { width: 36px; height: 36px; border: 2px solid #f5c542; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #f5c542; }
+    .links { display: flex; gap: 20px; font-size: 13px; }
+    .links a { color: #cbd5e1; text-decoration: none; }
+    .badge { background: rgba(245, 197, 66, 0.16); color: #f5c542; border: 1px solid #f5c542; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .btn-wa { background: #16a34a; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
 
-    /* Top Luxury Header */
-    header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(6, 19, 38, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-dark); padding: 14px 24px;
-    }
-    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: 1px; }
-    .brand-mark {
-      width: 36px; height: 36px; border: 2px solid var(--gold); border-radius: 8px;
-      display: flex; align-items: center; justify-content: center; color: var(--gold);
-    }
-    .nav-menu { display: flex; gap: 22px; font-size: 13px; color: var(--text-muted); }
-    .nav-menu a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .nav-menu a:hover { color: #fff; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
-    .launch-tag {
-      background: rgba(245, 197, 66, 0.15); color: var(--gold); border: 1px solid var(--gold);
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    }
-    .btn-top {
-      background: var(--green); color: #fff; padding: 8px 16px; border-radius: 8px;
-      font-size: 13px; font-weight: 700; text-decoration: none;
-    }
+    /* Hero 3D Architectural Stage */
+    .hero { min-height: 100vh; padding: 110px 20px 60px; background: radial-gradient(circle at 65% 45%, #163a6b 0%, #061326 72%); display: flex; align-items: center; }
+    .hero-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; width: 100%; }
+    .glass-card { background: rgba(12, 33, 63, 0.85); border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 18px; padding: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+    .glass-card h1 { font-size: 34px; line-height: 1.25; margin-bottom: 14px; }
+    .glass-card h1 span { color: #f5c542; }
+    .glass-card p { color: #cbd5e1; font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+    .stats { display: flex; gap: 28px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; margin-bottom: 22px; }
+    .stats strong { display: block; font-size: 24px; color: #f5c542; }
+    .stats span { font-size: 12px; color: #94a3b8; }
+    .btn-gold { display: inline-block; background: #f5c542; color: #061326; font-weight: 800; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-size: 14px; }
 
-    /* Scroll-Driven Interactive Architectural Stage (Like Reference Video) */
-    .scroll-stage { position: relative; height: 320vh; background: radial-gradient(circle at center, #112d54 0%, #061326 75%); }
-    .sticky-viewport {
-      position: sticky; top: 0; height: 100vh; width: 100%;
-      display: flex; align-items: center; justify-content: center; padding: 80px 20px 20px;
-    }
-    .model-wrapper {
-      position: relative; width: 100%; max-width: 1150px; height: 80vh;
-      display: flex; align-items: center; justify-content: center;
-    }
+    /* Interactive 3D Floating Villa Card */
+    .stage-3d { perspective: 1000px; display: flex; justify-content: center; }
+    .villa-card { width: 100%; max-width: 480px; background: linear-gradient(145deg, #102a4e, #091930); border: 1px solid rgba(245,197,66,0.4); border-radius: 20px; padding: 18px; transform: rotateY(-8deg) rotateX(4deg); transition: transform 0.4s ease; box-shadow: -20px 30px 60px rgba(0,0,0,0.65); }
+    .villa-card:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    .villa-media { position: relative; border-radius: 14px; overflow: hidden; height: 340px; }
+    .villa-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .reel-pill { position: absolute; top: 12px; left: 12px; background: rgba(6,19,38,0.9); color: #f5c542; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .villa-info { padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .villa-info h3 { font-size: 18px; color: #fff; }
+    .villa-info p { font-size: 13px; color: #94a3b8; }
+    .price-pill { background: #f5c542; color: #061326; font-weight: 900; padding: 8px 14px; border-radius: 8px; font-size: 16px; }
 
-    /* Interactive 3D Isometric Architectural Villa SVG */
-    .villa-canvas {
-      width: 100%; max-width: 680px; transition: transform 0.4s ease-out;
-      filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.65));
-    }
-    .floor-layer { transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    /* Floating Glass Cards (Left & Right Transitions) */
-    .float-card {
-      position: absolute; width: 340px; max-width: 90vw;
-      background: rgba(12, 33, 63, 0.85); backdrop-filter: blur(16px);
-      border: 1px solid rgba(245, 197, 66, 0.35); border-radius: 16px; padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      opacity: 0; transform: translateY(30px); pointer-events: none;
-      transition: all 0.5s ease;
-    }
-    .float-card.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .card-left { left: 2%; bottom: 12%; }
-    .card-right { right: 2%; bottom: 12%; }
-    .float-card h2 { font-size: 24px; margin-bottom: 10px; color: #fff; line-height: 1.25; }
-    .float-card h2 span { color: var(--gold); }
-    .float-card p { font-size: 14px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px; }
-    .stats-row { display: flex; gap: 20px; border-top: 1px solid var(--border-dark); padding-top: 14px; margin-bottom: 14px; }
-    .stat strong { display: block; font-size: 20px; color: var(--gold); }
-    .stat span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .card-btn {
-      display: inline-block; background: var(--gold); color: #061326; font-weight: 800;
-      padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px;
-    }
-    .scroll-hint {
-      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-      font-size: 12px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
-
-    /* Section 2: Modern Solutions Grid (From Reference Video) */
-    .solutions-sec { max-width: 1180px; margin: 0 auto; padding: 80px 20px; text-align: center; }
-    .sec-title { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 10px; text-transform: uppercase; }
-    .sec-sub { color: var(--text-muted); max-width: 650px; margin: 0 auto 44px; font-size: 15px; }
+    /* Solutions Grid */
+    .sec { max-width: 1180px; margin: 0 auto; padding: 75px 20px; text-align: center; }
+    .sec h2 { font-size: 28px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sec-sub { color: #94a3b8; margin-bottom: 40px; font-size: 15px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; text-align: left; }
-    .sol-card {
-      background: var(--navy-card); border: 1px solid var(--border-dark); border-radius: 14px; padding: 24px;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .sol-card:hover { transform: translateY(-5px); border-color: var(--gold); }
-    .sol-icon { font-size: 28px; margin-bottom: 12px; }
-    .sol-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
-    .sol-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+    .sol-box { background: #0c213f; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px; }
+    .sol-box h3 { color: #f5c542; font-size: 18px; margin-bottom: 8px; }
+    .sol-box p { color: #cbd5e1; font-size: 14px; line-height: 1.5; }
 
-    /* Section 3: App Preview Showcase (Your 3 App Screenshots) */
-    .app-sec { background: #f8fafc; color: #0f172a; padding: 80px 20px; }
-    .app-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
-    .app-inner h2 { font-size: 30px; font-weight: 800; color: #061326; margin-bottom: 8px; }
-    .app-inner p { color: #475569; margin-bottom: 40px; font-size: 15px; }
-    .phones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; justify-items: center; }
-    .phone-card {
-      background: #061326; padding: 12px; border-radius: 30px; width: 275px;
-      box-shadow: 0 20px 40px rgba(6, 19, 38, 0.2);
-    }
-    .phone-card img { width: 100%; height: 490px; object-fit: cover; border-radius: 20px; display: block; }
-    .phone-label { color: #f8fafc; font-size: 13px; font-weight: 700; margin-top: 10px; }
+    /* App Screens Section */
+    .app-sec { background: #f8fafc; color: #0f172a; padding: 75px 20px; text-align: center; }
+    .app-sec h2 { font-size: 28px; color: #061326; margin-bottom: 8px; }
+    .app-sec p { color: #475569; margin-bottom: 38px; }
+    .phones { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; justify-items: center; }
+    .phone { background: #061326; padding: 12px; border-radius: 28px; width: 265px; box-shadow: 0 20px 35px rgba(6,19,38,0.2); }
+    .phone img { width: 100%; height: 470px; object-fit: cover; border-radius: 18px; display: block; }
+    .phone span { display: block; color: #f8fafc; font-size: 13px; font-weight: 700; margin-top: 10px; }
 
-    /* Section 4: Jaipur Corridors + Contact Section */
-    .contact-sec { max-width: 1180px; margin: 0 auto; padding: 70px 20px; }
-    .contact-box {
-      background: linear-gradient(135deg, #0c213f 0%, #091930 100%);
-      border: 1px solid rgba(245, 197, 66, 0.3); border-radius: 18px; padding: 40px 28px;
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center;
-    }
-    .corridors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .c-pill { background: rgba(255,255,255,0.08); border: 1px solid var(--border-dark); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: #e2e8f0; }
-    .contact-details { background: rgba(6, 19, 38, 0.7); padding: 24px; border-radius: 14px; border: 1px solid var(--border-dark); }
-    .contact-details h3 { color: var(--gold); margin-bottom: 14px; font-size: 20px; }
-    .c-item { margin-bottom: 12px; font-size: 15px; color: #e2e8f0; }
-    .c-item a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    .cta-pair { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .btn-wa-big { background: var(--green); color: #fff; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .btn-call-big { background: var(--gold); color: #061326; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 14px; }
+    /* Contact & Corridors */
+    .contact-wrap { max-width: 1180px; margin: 0 auto; padding: 70px 20px; }
+    .contact-card { background: #0c213f; border: 1px solid rgba(245,197,66,0.35); border-radius: 18px; padding: 36px 28px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 20px; font-size: 13px; }
+    .c-box { background: #061326; padding: 24px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); }
+    .c-box h3 { color: #f5c542; margin-bottom: 14px; }
+    .c-box p { margin-bottom: 10px; font-size: 15px; color: #e2e8f0; }
+    .c-box a { color: #38bdf8; text-decoration: none; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-    footer { border-top: 1px solid var(--border-dark); padding: 28px 20px; text-align: center; font-size: 13px; color: var(--text-muted); }
-    footer strong { color: var(--gold); }
-
-    @media (max-width: 820px) {
-      .nav-menu { display: none; }
-      .contact-box { grid-template-columns: 1fr; }
-      .card-left, .card-right { left: 50%; right: auto; transform: translateX(-50%) translateY(20px); bottom: 8%; }
-      .float-card.active { transform: translateX(-50%) translateY(0); }
-    }
+    footer { border-top: 1px solid rgba(255,255,255,0.12); padding: 26px 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+    footer strong { color: #f5c542; }
+    @media (max-width: 850px) { .hero-grid, .contact-card { grid-template-columns: 1fr; } .villa-card { transform: none; } .links { display: none; } }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
   <header>
-    <div class="nav-inner">
+    <div class="nav">
       <div class="brand">
-        <div class="brand-mark">M</div>
-        <div>MAANRIVA <span style="font-size:11px; color:#f5c542; display:block; font-weight:600;">SWADESHI DIGITAL SHOWROOM</span></div>
+        <div class="mark">M</div>
+        <div>MAANRIVA <span style="font-size:11px; color:#f5c542; display:block;">SWADESHI DIGITAL SHOWROOM</span></div>
       </div>
-      <nav class="nav-menu">
-        <a href="#showcase">3D Experience</a>
+      <div class="links">
+        <a href="#showcase">Showroom</a>
         <a href="#solutions">Solutions</a>
         <a href="#app-screens">App Preview</a>
         <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <span class="launch-tag">🚀 Launching Soon in Jaipur</span>
-        <a class="btn-top" href="https://wa.me!" target="_blank">WhatsApp Us</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="badge">🚀 Launching Soon in Jaipur</span>
+        <a class="btn-wa" href="https://wa.me" target="_blank">WhatsApp Us</a>
       </div>
     </div>
   </header>
 
-  <!-- Scroll-Driven Architectural Showcase (Inspired by Video) -->
-  <section class="scroll-stage" id="showcase">
-    <div class="sticky-viewport">
-      <div class="model-wrapper">
+  <section class="hero" id="showcase">
+    <div class="hero-grid">
+      <div class="glass-card">
+        <h1>Buying &amp; Selling <span>Redefined in Jaipur</span></h1>
+        <p>Watch real 30-second property walkthrough reels across Jaipur. No fake photos, transparent prices in <strong>Lac &amp; Cr</strong>, and <strong>0% Commission</strong> direct connect with owners and verified local dealers.</p>
+        <div class="stats">
+          <div><strong>30 Sec</strong><span>Real Video Reels</span></div>
+          <div><strong>0%</strong><span>Commission / Brokerage</span></div>
+          <div><strong>Jaipur</strong><span>Hyper-Local Focus</span></div>
+        </div>
+        <a class="btn-gold" href="#app-screens">Explore Mobile App Preview ↓</a>
+      </div>
 
-        <!-- Interactive Architectural Cutaway Villa Illustration -->
-        <svg class="villa-canvas" id="villaSvg" viewBox="0 0 800 560" fill="none" xmlns="http://w3.org">
-          <!-- Ground Base & Pool -->
-          <g class="floor-layer" id="layerBase">
+      <div class="stage-3d">
+        <div class="villa-card">
+          <div class="villa-media">
+            <img src="screen1.jpg.jpeg" alt="Jaipur 30 Second Property Reel Preview" />
+            <div class="reel-pill">🎬 30 Sec HD Walkthrough</div>
+          </div>
+          <div class="villa-info">
+            <div>
+              <h3>Jaipur Verified Properties</h3>
+              <p>Mansarovar • Vaishali Nagar • Tonk &amp; Ajmer Rd</p>
+            </div>
+            <div class="price-pill">Lac / Cr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="solutions">
+    <h2>We Have Modern Solutions For Every Property Need</h2>
+    <p class="sec-sub">Replacing outdated classified portals with high-trust 30-second video reels in Jaipur.</p>
+    <div class="grid-4">
+      <div class="sol-box"><h3>🎥 30-Second Reels</h3><p>Inspect actual rooms, road width, and surroundings on video before spending Sunday fuel on a site visit.</p></div>
+      <div class="sol-box"><h3>💰 Clear Lac &amp; Cr</h3><p>Transparent pricing in familiar Lac &amp; Cr format with zero hidden charges or confusing numbers.</p></div>
+      <div class="sol-box"><h3>🤝 0% Brokerage</h3><p>One-tap Call and WhatsApp buttons connect buyers directly to property owners or verified dealers.</p></div>
+      <div class="sol-box"><h3>🛡️ Zero Time-Pass Calls</h3><p>Buyers watch the full video first and verify via OTP before calling—saving dealers hours daily.</p></div>
+    </div>
+  </section>
+
+  <section class="app-sec" id="app-screens">
+    <h2>Inside the MAANRIVA Mobile App</h2>
+    <p>Currently in final Google Play testing — launching soon across Jaipur.</p>
+    <div class="phones">
+      <div class="phone"><img src="screen1.jpg.jpeg" alt="MAANRIVA Home Feed" /><span>1. Jaipur Property Categories &amp; Reels</span></div>
