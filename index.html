@@ -1,520 +1,557 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MAANRIVA | 􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀁂􀀃􀀮􀀽􀀶􀁂 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀴􀁄􀃒􀀼􀀃􀀔􀀮 (0% Brokerage)</title>
-<meta name="description" content="MAANRIVA - 􀀠􀀳􀀮􀁅􀀴􀀃􀀲􀇁􀀃􀀜􀀴, 􀃌􀀶􀁌􀀣, 􀃋􀀶􀁍􀀣􀀃􀀘􀀴􀀃􀀠􀀲􀁄􀀬􀀃􀀙􀁋 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀀙􀁋 􀀃􀀉􀀼􀀶􀁄􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀴􀁄􀃒􀀼􀀃􀀪􀁋􀀚􀇁􀁨 0% 􀀙􀀲􀁄􀀺􀀬,
-􀀼􀁂􀀯􀀃􀀪􀁂􀀲􀀃􀀘􀀴􀀃Browse as Guest 􀀼􀁅􀉟􀀹􀀫􀁂􀁨" />
-<style>
-:root {
---primary: #0f766e;
---primary-dark: #0d5c56;
---accent: #f59e0b;
---bg: #f8fafc;
---surface: #ffffff;
---text: #0f172a;
---muted: #475569;
---border: #e2e8f0;
---radius: 16px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-background-color: var(--bg);
-color: var(--text);
-line-height: 1.6;
-scroll-behavior: smooth;
-}
-a { text-decoration: none; color: inherit; }
-.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-background: #0f172a;
-color: #f8fafc;
-text-align: center;
-font-size: 13px;
-padding: 8px 16px;
-font-weight: 500;
-}
-.topbar span {
-background: var(--accent);
-color: #0f172a;
-font-weight: 700;
-padding: 2px 8px;
-border-radius: 999px;
-margin-right: 8px;
-font-size: 11px;
-}
-header {
-background: rgba(255, 255, 255, 0.95);
-border-bottom: 1px solid var(--border);
-position: sticky;
-top: 0;
-z-index: 100;
-}
-.nav {
-display: flex;
-align-items: center;
-justify-content: space-between;
-height: 72px;
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo {
-width: 40px;
-height: 40px;
-border-radius: 12px;
-background: linear-gradient(135deg, var(--primary), #059669);
-color: #fff;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 800;
-font-size: 20px;
-}
-.brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
-.brand-text p { font-size: 10px; color: var(--primary); font-weight: 700; letter-spacing: 0.8px; }
-.nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color:
-var(--muted); }
-.nav-links a:hover { color: var(--primary); }
-.btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 8px;
-padding: 12px 22px;
-border-radius: 12px;
-font-weight: 700;
-font-size: 14px;
-cursor: pointer;
-transition: all 0.2s ease;
-border: none;
-}
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(15, 118, 110,
-0.22); }
-.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-.hero { padding: 56px 0 40px; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
-.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
-.badge-pill {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-background: #ccfbf1;
-color: #0f766e;
-padding: 6px 14px;
-border-radius: 999px;
-font-size: 13px;
-font-weight: 700;
-margin-bottom: 16px;
-}
-.hero h2 { font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: 16px; color: #0f172a; }
-.hero p.lead { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
-.hero-features { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-.hero-chip { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
-font-size: 13px; font-weight: 600; color: #1e293b; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.coming-soon-tag {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-background: #fef3c7;
-color: #92400e;
-border: 1px solid #fde68a;
-padding: 11px 16px;
-border-radius: 12px;
-font-size: 13px;
-font-weight: 700;
-}
-.hero-visual { position: relative; display: flex; justify-content: center; }
-.phone-mockup {
-width: 280px;
-background: #0f172a;
-border-radius: 36px;
-padding: 12px;
-box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
-border: 3px solid #334155;
-}
-.phone-mockup img { width: 100%; height: 510px; object-fit: cover; border-radius: 26px; display: block; }
-.floating-card {
-position: absolute;
-bottom: 20px;
-left: 0;
-background: #fff;
-padding: 12px 16px;
-border-radius: 14px;
-box-shadow: 0 12px 28px rgba(0,0,0,0.12);
-border: 1px solid var(--border);
-font-size: 13px;
-}
-.search-box {
-background: #fff;
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 20px;
-margin-top: 28px;
-box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-display: grid;
-grid-template-columns: 1fr 1fr auto;
-gap: 16px;
-align-items: end;
-}
-.field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom:
-6px; }
-.field select, .field input {
-width: 100%;
-padding: 12px 14px;
-border: 1px solid var(--border);
-border-radius: 10px;
-font-size: 14px;
-font-family: inherit;
-background: #f8fafc;
-}
-section { padding: 64px 0; }
-.section-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
-.section-eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-color: var(--primary); margin-bottom: 8px; }
-.section-head h3 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
-.section-head p { color: var(--muted); font-size: 15px; }
-.app-showcase { background: #0f172a; color: #fff; }
-.app-showcase .section-head h3 { color: #fff; }
-.app-showcase .section-head p { color: #94a3b8; }
-.screens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.screen-card {
-background: #1e293b;
-border: 1px solid #334155;
-border-radius: 24px;
-padding: 18px;
-text-align: center;
-transition: transform 0.25s ease;
-}
-.screen-card:hover { transform: translateY(-6px); }
-.screen-card img {
-width: 100%;
-max-width: 240px;
-height: 450px;
-object-fit: cover;
-border-radius: 18px;
-margin: 0 auto 16px;
-display: block;
-border: 2px solid #475569;
-}
-.screen-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
-.screen-card p { font-size: 13px; color: #cbd5e1; }
-.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.cat-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding:
-24px; transition: all 0.2s ease; }
-.cat-card:hover { border-color: var(--primary); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.08); }
-.cat-icon { font-size: 32px; margin-bottom: 12px; }
-.cat-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-.cat-card p { font-size: 13px; color: var(--muted); }
-.prop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.prop-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow:
-hidden; transition: transform 0.2s ease; }
-.prop-card:hover { transform: translateY(-4px); }
-.prop-img-wrap { position: relative; height: 210px; background: #e2e8f0; }
-.prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.prop-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); color: #fff;
-font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-.prop-reel-tag { position: absolute; bottom: 12px; right: 12px; background: var(--primary); color: #fff;
-font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
-.prop-body { padding: 20px; }
-.prop-body h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-.prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-.prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px;
-border-top: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--primary); }
-.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.step-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding:
-28px; }
-.step-num { display: inline-block; background: #ccfbf1; color: var(--primary); font-weight: 800; fontsize:
-14px; padding: 6px 12px; border-radius: 8px; margin-bottom: 14px; }
-.step-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-.step-card p { font-size: 14px; color: var(--muted); }
-.cta-box { background: linear-gradient(135deg, #0f766e, #064e3b); color: #fff; border-radius: 24px;
-padding: 48px 32px; text-align: center; }
-.cta-box h3 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
-.cta-box p { color: #d1fae5; max-width: 600px; margin: 0 auto 24px; font-size: 16px; }
-footer { background: #0f172a; color: #cbd5e1; padding: 56px 0 28px; font-size: 14px; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom:
-36px; border-bottom: 1px solid #1e293b; }
-.footer-brand h4 { color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-.footer-col h5 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-.footer-col ul { list-style: none; }
-.footer-col li { margin-bottom: 8px; }
-.footer-col a:hover { color: #5eead4; }
-.footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap:
-12px; font-size: 13px; color: #94a3b8; }
-@media (max-width: 900px) {
-.hero-grid, .screens-grid, .prop-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
-.cat-grid { grid-template-columns: repeat(2, 1fr); }
-.search-box { grid-template-columns: 1fr; }
-.nav-links { display: none; }
-.hero h2 { font-size: 28px; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAANRIVA | Jaipur's First 30-Second Property Reels App (0% Brokerage)</title>
+  <meta name="description" content="MAANRIVA - Explore 30-second real property video reels in Jaipur for houses, flats, plots, and land. 0% commission, transparent pricing in Lac/Cr, and Browse as Guest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0d5c56;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 16px;
+      font-weight: 500;
+    }
+
+    .topbar span {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      font-size: 11px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #059669);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
+    .brand-text p { font-size: 10px; color: var(--primary); font-weight: 700; letter-spacing: 0.8px; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 { font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: 16px; color: #0f172a; }
+    .hero p.lead { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
+
+    .hero-features { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .hero-chip { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #1e293b; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .coming-soon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .phone-mockup {
+      width: 280px;
+      background: #0f172a;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      border: 3px solid #334155;
+    }
+    .phone-mockup img { width: 100%; height: 510px; object-fit: cover; border-radius: 26px; display: block; }
+
+    .floating-card {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .search-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field select, .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .section-eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
+    .section-head h3 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 15px; }
+
+    .app-showcase { background: #0f172a; color: #fff; }
+    .app-showcase .section-head h3 { color: #fff; }
+    .app-showcase .section-head p { color: #94a3b8; }
+
+    .screens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .screen-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+    .screen-card:hover { transform: translateY(-6px); }
+    .screen-card img {
+      width: 100%;
+      max-width: 240px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      display: block;
+      border: 2px solid #475569;
+    }
+    .screen-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+    .screen-card p { font-size: 13px; color: #cbd5e1; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: all 0.2s ease; }
+    .cat-card:hover { border-color: var(--primary); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.08); }
+    .cat-icon { font-size: 32px; margin-bottom: 12px; }
+    .cat-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .cat-card p { font-size: 13px; color: var(--muted); }
+
+    .prop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .prop-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s ease; }
+    .prop-card:hover { transform: translateY(-4px); }
+    .prop-img-wrap { position: relative; height: 210px; background: #e2e8f0; }
+    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .prop-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .prop-reel-tag { position: absolute; bottom: 12px; right: 12px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .prop-body { padding: 20px; }
+    .prop-body h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--primary); }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .step-num { display: inline-block; background: #ccfbf1; color: var(--primary); font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 8px; margin-bottom: 14px; }
+    .step-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    .cta-box { background: linear-gradient(135deg, #0f766e, #064e3b); color: #fff; border-radius: 24px; padding: 48px 32px; text-align: center; }
+    .cta-box h3 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+    .cta-box p { color: #d1fae5; max-width: 600px; margin: 0 auto 24px; font-size: 16px; }
+
+    footer { background: #0f172a; color: #cbd5e1; padding: 56px 0 28px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #1e293b; }
+    .footer-brand h4 { color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .footer-col h5 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a:hover { color: #5eead4; }
+    .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #94a3b8; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .screens-grid, .prop-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h2 { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
-<div class="topbar">
-<span>COMING SOON</span> MAANRIVA Android App 􀀠􀃒􀀪􀀃􀀽􀁄􀀃Google Play Store 􀀮􀀴􀀃􀀶􀁂􀀋􀀹􀀃􀀽􀁏􀀃􀀴􀀽􀁂􀀃􀀽􀁌 • 􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀁂􀀃􀀮􀀽􀀶􀁂 0% 􀀙􀀲􀁄􀀺􀀬􀀃􀄒􀁍􀀮􀀣􀊓􀀃
-􀀴􀁄􀃒􀀼􀀃􀃋􀀶􀁋􀀣􀀯􀁍􀀲􀂵􀀃🇮🇳
-</div>
-<header>
-<div class="container nav">
-<a href="#home" class="brand">
-<div class="brand-logo">M</div>
-<div class="brand-text">
-<h1>MAANRIVA</h1>
-<p>YOUR PROPERTY. YOUR GROWTH.</p>
-</div>
-</a>
-<nav class="nav-links">
-<a href="#home">􀀽􀁏􀀲</a>
-<a href="#app-preview">􀀔􀀮􀀃􀀡􀀶􀀙</a>
-<a href="#categories">􀄒􀁍􀀮􀀣􀊓􀀃􀄒􀀙􀁂􀀴</a>
-<a href="#listings">􀄒􀁍􀀮􀀣􀊓􀀃􀀪􀁋􀀚􀇁</a>
-<a href="#how-it-works">􀀙􀁌 􀀼􀁋􀀃􀀙􀁂􀀲􀀃􀀙􀀴􀀨􀁂􀀃􀀽􀁌</a>
-<a href="#contact">􀀼􀀆􀀮􀀙􀂵 </a>
-</nav>
-<a href="#app-preview" class="btn btn-primary">📱 App Coming Soon</a>
-</div>
-</header>
-<section class="hero" id="home">
-<div class="container">
-<div class="hero-grid">
-<div>
-<div class="badge-pill">🚀 Coming Soon in Jaipur • 0% Brokerage</div>
-<h2>􀀉􀀮􀀬􀁄􀀃􀀉􀀛􀀶􀁄􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀳􀀽􀁂􀀅􀀃􀀚􀁏􀀠􀇁 — 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀀙􀁋 􀀃􀀉􀀼􀀶􀁄􀀃􀀴􀁄􀃒􀀼􀀃􀀙􀁋 􀀃􀀼􀁂􀀩􀁨</h2>
-<p class="lead">
-􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀃􀀜􀀴, 􀃌􀀶􀁌􀀣, 􀃋􀀶􀁍􀀣􀀃􀀘􀀴􀀃􀀠􀀲􀁄􀀬􀀃􀀙􀊏􀀃􀉡􀀶􀉱􀃗􀀣􀊌􀀛􀀃􀀓􀀙􀀃􀀽􀁄􀀃􀀠􀀛􀀽􀀃􀀪􀁋􀀚􀇁􀁨􀀃􀀬􀀙􀀶􀁄􀀃􀀯􀁏􀀣􀁏􀀃􀀘􀀴􀀃􀀯􀁂􀀶􀀨􀁆􀀃􀀙􀁍􀃒􀀼􀀃􀀼􀁋􀀃􀀰􀀞􀇁—􀀉􀀮􀀬􀁄􀀃􀀠􀆢􀀴􀀨􀀃􀀘􀀴􀀃􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀊏􀀃􀀶􀁏􀀙􀁋 􀀺􀀬􀀃􀀙􀁋 􀀃􀀉􀀬􀁅􀀼􀁂􀀴􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀚􀁏􀀠􀇁􀀃􀀘􀀴􀀃􀀼􀁄􀀫􀁋􀀃
-􀀼􀀆􀀮􀀙􀂵 􀀃􀀙􀀴􀇁􀁨
-</p>
-<div class="hero-features">
-<div class="hero-chip">🎥 30-Sec Real Reels</div>
-<div class="hero-chip">🔓 Browse as Guest (No Spam Calls)</div>
-<div class="hero-chip">💰 􀀼􀁂􀀯􀀃􀀪􀁂􀀲 (₹ Lac / Cr)</div>
-<div class="hero-chip">🤝 0% 􀀙􀀲􀁄􀀺􀀬</div>
-</div>
-<div class="hero-actions">
-<a href="#listings" class="btn btn-primary">􀄒􀁍􀀮􀀣􀊓􀀃􀀪􀁋􀀚􀇁 →</a>
-<div class="coming-soon-tag">⏳ Android App: Coming Soon on Google Play</div>
-</div>
-</div>
-<div class="hero-visual">
-<div class="phone-mockup">
-<img src="screen1.jpg.jpeg" alt="MAANRIVA Jaipur Property Reels App" />
-</div>
-<div class="floating-card">
-<strong style="color:#0f766e;">✔ 100% Real Property Videos</strong><br />
-<span style="color:#475569; font-size:12px;">􀀲􀁂􀀬􀀼􀀴􀁏􀀹􀀴 • 􀀹􀁌􀀺􀁂􀀶􀁄􀀃􀀬􀀛􀀴 • 􀀠􀀛􀀨􀀮􀁅􀀴􀁂 • 􀀉􀀠􀀲􀁋􀀴􀀃􀀴􀁏􀀥</span>
-</div>
-</div>
-</div>
-<form class="search-box" onsubmit="event.preventDefault();
-document.getElementById('listings').scrollIntoView();">
-<div class="field">
-<label>􀄒􀁍􀀮􀀣􀊓􀀃􀀙􀁂􀀃􀄒􀀙􀁂􀀴</label>
-<select>
-<option>􀀼􀀱􀁄􀀃􀄒􀀙􀁂􀀴 (􀀜􀀴, 􀃌􀀶􀁌􀀣, 􀃋􀀶􀁍􀀣, 􀀠􀀲􀁄􀀬)</option>
-<option>􀀜􀀴 / 􀉟􀀹􀀶􀁂</option>
-<option>􀃌􀀶􀁌􀀣 / 􀀉􀀮􀁂􀀣􀂵􀀲􀇁􀀣</option>
-<option>􀃋􀀶􀁍􀀣</option>
-<option>􀀠􀀲􀁄􀀬</option>
-<option>􀆣􀀙􀁂􀀬 / 􀀙􀀲􀉹􀀺􀊌􀀳􀀶</option>
-</select>
-</div>
-<div class="field">
-<label>􀀺􀀽􀀴 / 􀀠􀀳􀀮􀁅􀀴􀀃􀀶􀁏􀀙􀁋 􀀺􀀬</label>
-<input type="text" placeholder="􀀠􀁌􀀼􀁋: 􀀲􀁂􀀬􀀼􀀴􀁏􀀹􀀴, 􀀠􀀛􀀨􀀮􀁅􀀴􀁂, 􀀹􀁌􀀺􀁂􀀶􀁄􀀃􀀬􀀛􀀴..." />
-</div>
-<button type="submit" class="btn btn-primary">􀀚􀁏􀀠􀇁 →</button>
-</form>
-</div>
-</section>
-<section class="app-showcase" id="app-preview">
-<div class="container">
-<div class="section-head">
-<div class="section-eyebrow" style="color:#5eead4;">MAANRIVA ANDROID APP SHOWCASE</div>
-<h3>􀀔􀀮􀀃􀀙􀊏􀀃􀀉􀀼􀀶􀁄􀀃􀀡􀀶􀀙 (Coming Soon)</h3>
-<p>􀉟􀀰􀀬􀁂􀀃􀀲􀁏􀀰􀁂􀀋􀀶􀀃􀀬􀀆􀀰􀀴􀀃􀉞􀀪􀀓 'Browse as Guest' 􀀼􀁋􀀃􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀊏􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀴􀁄􀃒􀀼􀀃􀀪􀁋􀀚􀇁􀀃􀀘􀀴􀀃􀀮􀀼􀀆􀀪􀀃􀀊􀀬􀁋􀀃􀀮􀀴􀀃􀀼􀁄􀀫􀁋􀀃􀀰􀁂􀀨􀀃􀀙􀀴􀇁􀁨</p>
-</div>
-<div class="screens-grid">
-<div class="screen-card">
-<img src="screen1.jpg.jpeg" alt="Jaipur Categories & Reels" />
-<h4>1. 􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀊏􀀃􀄜􀁋􀉢􀀧􀀳􀁂􀀅􀀃􀀘􀀴 30s 􀀴􀁄􀃒􀀼</h4>
-<p>􀀜􀀴, 􀃌􀀶􀁌􀀣􀀃􀀘􀀴􀀃􀃋􀀶􀁍􀀣􀀃􀀙􀁋 􀀃􀀉􀀼􀀶􀁄 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀀹􀁄􀉟􀀥􀀳􀁏􀀃􀀴􀁄􀃒􀀼􀀃􀃗􀃾􀁍􀀶􀀃􀀙􀀴􀇁􀁨</p>
-</div>
-<div class="screen-card">
-<img src="screen2.jpg.jpeg" alt="Clear Lac & Cr Rates" />
-<h4>2. ₹ 􀀶􀁂􀀚􀀃􀀘􀀴􀀃􀀙􀀴􀁏􀁠􀀃􀀲􀇁􀀃􀀼􀁂􀀯􀀃􀀪􀁂􀀲</h4>
-<p>􀀙􀁏􀀌􀀃􀉡􀀟􀀮􀁂􀀃􀆓􀀊􀀃􀀚􀀞􀂵􀀃􀀬􀀽􀆸—􀀽􀀴􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀙􀁂􀀃􀀼􀁄􀀫􀁂􀀃􀀘􀀴􀀃􀈺􀈲􀀃􀀰􀀠􀀣􀀃􀀪􀁋􀀚􀇁􀁨</p>
-</div>
-<div class="screen-card">
-<img src="screen3.jpg.jpeg" alt="Direct Call & WhatsApp" />
-<h4>3. 􀀼􀁄􀀫􀁂􀀃Call 􀀹􀀃WhatsApp (0% 􀀙􀀲􀁄􀀺􀀬)</h4>
-<p>􀉟􀀰􀀬􀁂􀀃􀉟􀀙􀀼􀁄􀀃􀉟􀀰􀀞􀁐􀉡􀀶􀀓􀀃􀀙􀁋 􀀃􀀼􀁄􀀫􀁋􀀃􀀥􀁄􀀶􀀴􀀃􀀳􀁂􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀲􀁂􀉡􀀶􀀙􀀃􀀼􀁋􀀃􀀼􀀆􀀮􀀙􀂵 􀀃􀀙􀀴􀇁􀁨</p>
-</div>
-</div>
-</div>
-</section>
-<section id="categories">
-<div class="container">
-<div class="section-head">
-<div class="section-eyebrow">EXPLORE PROPERTY</div>
-<h3>􀉟􀀙􀀼􀀃􀀨􀀴􀀽􀀃􀀙􀊏􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀞􀁂􀉟􀀽􀀓?</h3>
-<p>􀀉􀀮􀀬􀁄􀀃􀀠􀆢􀀴􀀨􀀃􀀙􀁋 􀀃􀀉􀀬􀁅􀀼􀁂􀀴􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀙􀊏􀀃􀄜􀁋􀀧􀁄􀀃􀀞􀁅􀀬􀇁􀁨</p>
-</div>
-<div class="cat-grid">
-<div class="cat-card">
-<div class="cat-icon">🏠</div>
-<h4>􀀜􀀴􀀃􀀘􀀴􀀃􀉟􀀹􀀶􀁂</h4>
-<p>Independent house 􀀘􀀴􀀃􀄒􀁄􀉠􀀲􀀳􀀲􀀃villa 􀀙􀊏􀀃􀀉􀀼􀀶􀁄􀀃􀀹􀁄􀉟􀀥􀀳􀁏􀀃􀉡􀀶􀉱􀃗􀀣􀊌􀀛</p>
-</div>
-<div class="cat-card">
-<div class="cat-icon">🏢</div>
-<h4>􀃌􀀶􀁌􀀣􀀃􀀘􀀴􀀃􀀉􀀮􀁂􀀣􀂵􀀲􀇁􀀣</h4>
-<p>1, 2, 3 BHK 􀀘􀀴􀀃􀀍􀀼􀀼􀁋􀀃􀀰􀁠􀁋􀀃􀀴􀁋􀀥􀁄-􀀣􀁆-􀀲􀁆􀀹􀀃􀃌􀀶􀁌􀀣􀁑􀀼</p>
-</div>
-<div class="cat-card">
-<div class="cat-icon">📐</div>
-<h4>􀃋􀀶􀁍􀀣</h4>
-<p>JDA 􀀉􀄒􀁆􀃔􀀥, Residential 􀀘􀀴􀀃􀀋􀃊􀀹􀁋􀃗􀀣􀀲􀇁􀀣􀀃􀃋􀀶􀁍􀀣􀁑􀀼</p>
-</div>
-<div class="cat-card">
-<div class="cat-icon">🌳</div>
-<h4>􀀠􀀲􀁄􀀬</h4>
-<p>􀀚􀁂􀀶􀁄􀀃􀀠􀀲􀁄􀀬, 􀀯􀁂􀀲􀂵􀀽􀁂􀀍􀀼􀀃􀀶􀇄􀀥􀀃􀀘􀀴􀀃􀀙􀀲􀉹􀀺􀊌􀀳􀀶􀀃􀀱􀁆􀉠􀀲</p>
-</div>
-</div>
-</div>
-</section>
-<section id="listings" style="background:#f1f5f9;">
-<div class="container">
-<div class="section-head">
-<div class="section-eyebrow">PROPERTY HIGHLIGHTS</div>
-<h3>􀀞􀁅􀉫􀀬􀊌􀀪􀁂􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀡􀀶􀀙</h3>
-<p>􀀔􀀮􀀃􀀶􀁍􀃊􀀞􀀃􀀽􀁏􀀨􀁋􀀃􀀽􀁄􀀃􀀳􀀽􀁂􀀅􀀃􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀁋 􀀃􀀉􀀼􀀶􀁄􀀃􀄔􀁏􀀙􀀼􀂵􀀃􀀘􀀴􀀃􀀗􀀬􀀼􀂵􀀃􀀙􀊏􀀃􀀶􀁂􀀋􀀹 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀴􀁄􀃒􀀼􀀃􀉞􀀪􀀚􀇁􀀛􀁄􀁨 (􀀬􀁄􀀞􀁋􀀃􀉟􀀥􀀠􀁂􀀋􀀬􀀃􀄒􀁄􀈭􀁆􀀃􀀽􀁌)</p>
-</div>
-<div class="prop-grid">
-<div class="prop-card">
-<div class="prop-img-wrap">
-<img src="screen1.jpg.jpeg" alt="􀀊􀀫􀁅􀉟􀀬􀀙 3 BHK 􀀜􀀴" />
-<span class="prop-badge">App Preview • Coming Soon</span>
-<span class="prop-reel-tag">▶ 30s Reel</span>
-</div>
-<div class="prop-body">
-<h4>􀀊􀀫􀁅􀉟􀀬􀀙 3 BHK 􀀜􀀴</h4>
-<div class="prop-loc">📍 􀀲􀁂􀀬􀀼􀀴􀁏􀀹􀀴 / 􀀠􀀳􀀮􀁅􀀴, 􀀴􀁂􀀠􀈸􀁂􀀬</div>
-<div class="prop-meta">
-<span>􀀼􀁂􀀯􀀃􀀪􀁂􀀲 (₹ Lac / Cr)</span>
-<span>3 BHK · 􀀜􀀴</span>
-</div>
-</div>
-</div>
-<div class="prop-card">
-<div class="prop-img-wrap">
-<img src="screen2.jpg.jpeg" alt="􀄒􀁄􀉠􀀲􀀳􀀲􀀃􀀉􀀮􀁂􀀣􀂵􀀲􀇁􀀣" />
-<span class="prop-badge">App Preview • Coming Soon</span>
-<span class="prop-reel-tag">▶ 30s Reel</span>
-</div>
-<div class="prop-body">
-<h4>􀄒􀁄􀉠􀀲􀀳􀀲􀀃􀀉􀀮􀁂􀀣􀂵􀀲􀇁􀀣</h4>
-<div class="prop-loc">📍 􀀠􀀛􀀨􀀮􀁅􀀴􀁂 / 􀀠􀀳􀀮􀁅􀀴, 􀀴􀁂􀀠􀈸􀁂􀀬</div>
-<div class="prop-meta">
-<span>􀀼􀁂􀀯􀀃􀀪􀁂􀀲 (₹ Lac / Cr)</span>
-<span>2 BHK · 􀃌􀀶􀁌􀀣</span>
-</div>
-</div>
-</div>
-<div class="prop-card">
-<div class="prop-img-wrap">
-<img src="screen3.jpg.jpeg" alt="􀀴􀁋􀉣􀀠􀀥􀇁􀉡􀀺􀀳􀀶􀀃􀃋􀀶􀁍􀀣" />
-<span class="prop-badge">App Preview • Coming Soon</span>
-<span class="prop-reel-tag">▶ 30s Reel</span>
-</div>
-<div class="prop-body">
-<h4>􀀴􀁋􀉣􀀠􀀥􀇁􀉡􀀺􀀳􀀶􀀃􀃋􀀶􀁍􀀣</h4>
-<div class="prop-loc">📍 􀀉􀀠􀀲􀁋􀀴􀀃􀀴􀁏􀀥 / 􀀠􀀳􀀮􀁅􀀴, 􀀴􀁂􀀠􀈸􀁂􀀬</div>
-<div class="prop-meta">
-<span>􀀼􀁂􀀯􀀃􀀪􀁂􀀲 (₹ Lac / Cr)</span>
-<span>􀃋􀀶􀁍􀀣 · 􀀠􀀲􀁄􀀬</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="how-it-works">
-<div class="container">
-<div class="section-head">
-<div class="section-eyebrow">SIMPLE PROPERTY JOURNEY</div>
-<h3>MAANRIVA 􀀮􀀴􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀚􀁏􀀠􀀬􀁂􀀃􀀊􀀼􀁂􀀬􀀃􀀽􀁌</h3>
-<p>􀀙􀁅 􀀟􀀃􀀊􀀼􀁂􀀬􀀃􀃗􀀣􀁋􀀮􀀃􀀲􀇁􀀃􀉟􀀰􀀬􀁂􀀃􀉟􀀙􀀼􀁄􀀃􀈺􀁌􀀲􀀃􀀙􀁍􀀶􀀃􀀙􀁋 􀀃􀀉􀀮􀀬􀁄􀀃􀀮􀀼􀀆􀀪􀀃􀀙􀊏􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀨􀀙􀀃􀀮􀆓􀀅􀀞􀇁􀁨</p>
-</div>
-<div class="steps-grid">
-<div class="step-card">
-<span class="step-num">01</span>
-<h4>􀀉􀀮􀀬􀁄􀀃􀀠􀆢􀀴􀀨􀀃􀀞􀁅􀀬􀇁</h4>
-<p>􀀜􀀴, 􀃌􀀶􀁌􀀣, 􀃋􀀶􀁍􀀣􀀃􀀳􀁂􀀃􀀠􀀲􀁄􀀬􀀃􀀞􀁅􀀬􀇁—􀉟􀀰􀀬􀁂􀀃􀀉􀀮􀀬􀁂􀀃􀀲􀁏􀀰􀁂􀀋􀀶􀀃􀀬􀀆􀀰􀀴􀀃􀉞􀀪􀀓 'Browse as Guest' 􀀲􀁏􀀥􀀃􀀲􀇁􀀃􀀺􀁅􀆡􀀊􀀨􀀃􀀙􀀴􀇁􀁨</p>
-</div>
-<div class="step-card">
-<span class="step-num">02</span>
-<h4>􀀶􀁏􀀙􀁋 􀀺􀀬􀀃􀀘􀀴 30s 􀀴􀁄􀀶􀀃􀀪􀁋􀀚􀇁</h4>
-<p>􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀁋 􀀃􀀉􀀮􀀬􀁋􀀃􀀮􀀼􀀆􀀪􀊍􀀪􀁂􀀃􀀋􀀶􀁂􀀙􀁋 􀀃􀀘􀀴􀀃􀀰􀀠􀀣􀀃􀀙􀁋 􀀃􀀉􀀬􀁅􀀼􀁂􀀴􀀃􀀉􀀼􀀶􀁄􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀹􀁄􀉟􀀥􀀳􀁏􀀃􀀪􀁋􀀚􀇁􀁨</p>
-</div>
-<div class="step-card">
-<span class="step-num">03</span>
-<h4>􀀼􀁄􀀫􀁄􀀃􀀰􀁂􀀨􀀃􀀙􀀴􀇁 (0% 􀀙􀀲􀁄􀀺􀀬)</h4>
-<p>􀄒􀁍􀀮􀀣􀊓􀀃􀀮􀀼􀀆􀀪􀀃􀀊􀀬􀁋􀀃􀀮􀀴􀀃􀀔􀀮􀀃􀀼􀁋􀀃􀀼􀁄􀀫􀁋􀀃Call 􀀳􀁂􀀃WhatsApp 􀀙􀁋 􀀃􀁟􀉝􀀴􀀓􀀃􀀊􀀛􀁋􀀃􀀰􀁡􀇁􀁨</p>
-</div>
-</div>
-</div>
-</section>
-<section id="contact" style="padding-top:0;">
-<div class="container">
-<div class="cta-box">
-<h3>􀂷􀀳􀁂􀀃􀀊􀀮􀀃􀀠􀀳􀀮􀁅􀀴􀀃􀀲􀇁􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀦􀁆􀀅􀀦􀀃􀀴􀀽􀁋􀀃􀀽􀇄􀀃􀀳􀁂􀀃􀀥􀁄􀀶􀀴􀀃􀀽􀇄?</h3>
-<p>MAANRIVA Android App 􀀰􀆓􀀨􀀃􀀠􀃒􀀪􀀃Google Play Store 􀀮􀀴􀀃􀀊􀀃􀀴􀀽􀁂􀀃􀀽􀁌􀁨􀀃􀉟􀀙􀀼􀁄􀀃􀀱􀁄􀀃􀀠􀁂􀀬􀀙􀁂􀀴􀁄􀀃􀀳􀁂􀀃􀀮􀁂􀀣􀂵􀀬􀀴􀉡􀀺􀀮􀀃􀀙􀁋 􀀃􀉡􀀶􀀓􀀃􀀽􀀲􀇁􀀃􀀌􀀲􀁋􀀶􀀃􀀙􀀴􀇁􀁨</p>
-<a href="mailto:maanriva895@gmail.com" class="btn" style="background:#fff; color:#0f766e;">✉️ 􀀌􀀲􀁋􀀶􀀃􀀙􀀴􀇁:
-maanriva895@gmail.com</a>
-</div>
-</div>
-</section>
-<footer>
-<div class="container">
-<div class="footer-grid">
-<div class="footer-brand">
-<h4>MAANRIVA 🇮🇳</h4>
-<p style="font-size:12px; color:#5eead4; font-weight:700; margin-bottom:10px;">YOUR PROPERTY. YOUR
-GROWTH.</p>
-<p>􀀠􀀳􀀮􀁅􀀴􀀃􀀙􀁂􀀃􀀮􀀽􀀶􀁂 30-􀀼􀁋􀀙􀀆 􀀥􀀃􀄒􀁍􀀮􀀣􀊓􀀃􀀴􀁄􀃒􀀼􀀃􀃋􀀶􀁋􀀣􀀯􀁍􀀲􀂵􀁨􀀃􀀜􀀴, 􀃌􀀶􀁌􀀣, 􀃋􀀶􀁍􀀣􀀃􀀘􀀴􀀃􀀠􀀲􀁄􀀬􀀃􀀙􀊏􀀃􀀮􀁂􀀴􀀪􀀺􀆹􀀃􀀠􀁂􀀬􀀙􀁂􀀴􀁄􀀃􀀓􀀙􀀃􀀠􀀛􀀽􀁨</p>
-</div>
-<div class="footer-col">
-<h5>􀃆􀀹􀉝􀀴􀀨􀀃􀉭􀀶􀊌􀀙</h5>
-<ul>
-<li><a href="#home">􀀽􀁏􀀲</a></li>
-<li><a href="#app-preview">􀀔􀀮􀀃􀃗􀃾􀊏􀀬􀀺􀁍􀀣􀁑􀀼</a></li>
-<li><a href="#categories">􀄒􀁍􀀮􀀣􀊓􀀃􀄒􀀙􀁂􀀴</a></li>
-<li><a href="#listings">􀄒􀁍􀀮􀀣􀊓􀀃􀉡􀀶􀉱􀃗􀀣􀊌􀀛</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h5>􀀼􀀽􀁂􀀳􀀨􀁂􀀃􀀘􀀴􀀃􀀬􀁄􀉟􀀨􀀳􀁂􀀅</h5>
-<ul>
-<li><a href="mailto:maanriva895@gmail.com">􀀼􀀆􀀮􀀙􀂵 􀀃􀀙􀀴􀇁</a></li>
-<li><a href="#contact">Privacy Policy: We never sell user contact details</a></li>
-<li><a href="#contact">Terms & Conditions</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h5>􀀕􀀮􀀴􀁋􀀣􀁋􀀥􀀃􀀰􀁂􀀳 (Firm Details)</h5>
-<p style="color:#fff; font-weight:700; margin-bottom:4px;">KUMAWAT ENTERPRISES</p>
-<p style="margin-bottom:8px;">📍 Jaipur, Rajasthan, India</p>
-<p>✉️ <a href="mailto:maanriva895@gmail.com" style="color:#5eead4;">maanriva895@gmail.com</a></p>
-</div>
-</div>
-<div class="footer-bottom">
-<div>© 2026 MAANRIVA — Operated by KUMAWAT ENTERPRISES, Jaipur, Rajasthan. All rights reserved.</div>
-<div>Status: Coming Soon on Google Play Store</div>
-</div>
-</div>
-</footer>
+
+  <div class="topbar">
+    <span>COMING SOON</span> MAANRIVA Android App is launching soon on Google Play Store • Jaipur's First 0% Commission Property Reels Platform 🇮🇳
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">
+          <h1>MAANRIVA</h1>
+          <p>YOUR PROPERTY. YOUR GROWTH.</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#app-preview">App Preview</a>
+        <a href="#categories">Property Types</a>
+        <a href="#listings">Explore Listings</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#app-preview" class="btn btn-primary">📱 App Coming Soon</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-pill">🚀 Coming Soon in Jaipur • 0% Brokerage</div>
+          <h2>Find Your Next Property Here — With 30-Second Real Video Reels.</h2>
+          <p class="lead">
+            Explore houses, flats, plots, and land listings in one place. Avoid fake photos and unwanted spam calls—search by your preferred Jaipur location and connect directly with owners and dealers.
+          </p>
+          <div class="hero-features">
+            <div class="hero-chip">🎥 30-Sec Real Reels</div>
+            <div class="hero-chip">🔓 Browse as Guest (No Spam Calls)</div>
+            <div class="hero-chip">💰 Clear Pricing (₹ Lac / Cr)</div>
+            <div class="hero-chip">🤝 0% Commission</div>
+          </div>
+          <div class="hero-actions">
+            <a href="#listings" class="btn btn-primary">Explore Properties →</a>
+            <div class="coming-soon-tag">⏳ Android App: Coming Soon on Google Play</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-mockup">
+            <img src="screen1.jpg.jpeg" alt="MAANRIVA Jaipur Property Reels App" />
+          </div>
+          <div class="floating-card">
+            <strong style="color:#0f766e;">✔ 100% Real Property Videos</strong><br />
+            <span style="color:#475569; font-size:12px;">Mansarovar • Vaishali Nagar • Jagatpura • Ajmer Road</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="search-box" onsubmit="event.preventDefault(); document.getElementById('listings').scrollIntoView();">
+        <div class="field">
+          <label>Property Type</label>
+          <select>
+            <option>All Types (House, Flat, Plot, Land)</option>
+            <option>House / Villa</option>
+            <option>Flat / Apartment</option>
+            <option>Plot</option>
+            <option>Land</option>
+            <option>Shop / Commercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>City / Jaipur Location</label>
+          <input type="text" placeholder="e.g., Mansarovar, Jagatpura, Vaishali Nagar..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Search →</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="app-showcase" id="app-preview">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow" style="color:#5eead4;">MAANRIVA ANDROID APP SHOWCASE</div>
+        <h3>Inside the MAANRIVA App (Coming Soon)</h3>
+        <p>Watch real Jaipur property reels using 'Browse as Guest' without sharing your phone number, and connect directly when ready.</p>
+      </div>
+
+      <div class="screens-grid">
+        <div class="screen-card">
+          <img src="screen1.jpg.jpeg" alt="Jaipur Categories & Reels" />
+          <h4>1. Jaipur Categories & 30s Reels</h4>
+          <p>Scroll through authentic 30-second video walkthroughs of houses, flats, and plots.</p>
+        </div>
+        <div class="screen-card">
+          <img src="screen2.jpg.jpeg" alt="Clear Lac & Cr Rates" />
+          <h4>2. Transparent Prices in ₹ Lac & Cr</h4>
+          <p>No hidden charges—see clear and upfront pricing on every single property reel.</p>
+        </div>
+        <div class="screen-card">
+          <img src="screen3.jpg.jpeg" alt="Direct Call & WhatsApp" />
+          <h4>3. Direct Call & WhatsApp (0% Commission)</h4>
+          <p>Connect directly with the property dealer or owner with zero middleman fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">EXPLORE PROPERTY</div>
+        <h3>What Kind of Property Are You Looking For?</h3>
+        <p>Choose a property category that matches your exact requirement.</p>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-icon">🏠</div>
+          <h4>House & Villa</h4>
+          <p>Real video listings of independent houses and premium villas in Jaipur.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🏢</div>
+          <h4>Flat & Apartment</h4>
+          <p>Ready-to-move and under-construction 1, 2, 3 BHK & spacious apartments.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">📐</div>
+          <h4>Plots</h4>
+          <p>JDA approved, residential, and high-growth investment plots.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🌳</div>
+          <h4>Land</h4>
+          <p>Open land, farmhouse land, and commercial land opportunities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="listings" style="background:#f1f5f9;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">PROPERTY HIGHLIGHTS</div>
+        <h3>Featured Property Preview</h3>
+        <p>Live 30-second property reels from verified Jaipur brokers and owners will appear here upon launch. (Design preview below)</p>
+      </div>
+
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-img-wrap">
+            <img src="screen1.jpg.jpeg" alt="Modern 3 BHK House" />
+            <span class="prop-badge">App Preview • Coming Soon</span>
+            <span class="prop-reel-tag">▶ 30s Reel</span>
+          </div>
+          <div class="prop-body">
+            <h4>Modern 3 BHK House</h4>
+            <div class="prop-loc">📍 Mansarovar / Jaipur, Rajasthan</div>
+            <div class="prop-meta">
+              <span>Clear Price (₹ Lac / Cr)</span>
+              <span>3 BHK · House</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-img-wrap">
+            <img src="screen2.jpg.jpeg" alt="Premium Apartment" />
+            <span class="prop-badge">App Preview • Coming Soon</span>
+            <span class="prop-reel-tag">▶ 30s Reel</span>
+          </div>
+          <div class="prop-body">
+            <h4>Premium Apartment</h4>
+            <div class="prop-loc">📍 Jagatpura / Jaipur, Rajasthan</div>
+            <div class="prop-meta">
+              <span>Clear Price (₹ Lac / Cr)</span>
+              <span>2 BHK · Flat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-img-wrap">
+            <img src="screen3.jpg.jpeg" alt="Residential Plot" />
+            <span class="prop-badge">App Preview • Coming Soon</span>
+            <span class="prop-reel-tag">▶ 30s Reel</span>
+          </div>
+          <div class="prop-body">
+            <h4>Residential Plot</h4>
+            <div class="prop-loc">📍 Ajmer Road / Jaipur, Rajasthan</div>
+            <div class="prop-meta">
+              <span>Clear Price (₹ Lac / Cr)</span>
+              <span>Plot · Land</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">SIMPLE PROPERTY JOURNEY</div>
+        <h3>Finding Property on MAANRIVA Is Simple</h3>
+        <p>Reach your ideal property in three easy steps without any spam calls.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h4>Choose Your Requirement</h4>
+          <p>Select house, flat, plot, or land—start browsing immediately in 'Browse as Guest' mode without entering your mobile number.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h4>Filter Location & Watch 30s Reels</h4>
+          <p>Watch real 30-second property walkthroughs filtered by your preferred Jaipur locality and budget.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h4>Connect Directly (0% Commission)</h4>
+          <p>Like a property? Reach out directly via Call or WhatsApp right from the app with zero brokerage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0;">
+    <div class="container">
+      <div class="cta-box">
+        <h3>Looking for Property in Jaipur or Are You a Dealer?</h3>
+        <p>MAANRIVA Android App is coming soon to the Google Play Store. For inquiries or early broker onboarding, write to us via email.</p>
+        <a href="mailto:maanriva895@gmail.com" class="btn" style="background:#fff; color:#0f766e;">✉️ Email Us: maanriva895@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>MAANRIVA 🇮🇳</h4>
+          <p style="font-size:12px; color:#5eead4; font-weight:700; margin-bottom:10px;">YOUR PROPERTY. YOUR GROWTH.</p>
+          <p>Jaipur's first 30-second property reels platform. Transparent listings for houses, flats, plots, and land in one place.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#app-preview">App Screenshots</a></li>
+            <li><a href="#categories">Property Types</a></li>
+            <li><a href="#listings">Property Listings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Support & Policies</h5>
+          <ul>
+            <li><a href="mailto:maanriva895@gmail.com">Contact Us</a></li>
+            <li><a href="#contact">Privacy Policy: We never sell user contact details</a></li>
+            <li><a href="#contact">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Operated By (Firm Details)</h5>
+          <p style="color:#fff; font-weight:700; margin-bottom:4px;">KUMAWAT ENTERPRISES</p>
+          <p style="margin-bottom:8px;">📍 Jaipur, Rajasthan, India</p>
+          <p>✉️ <a href="mailto:maanriva895@gmail.com" style="color:#5eead4;">maanriva895@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 MAANRIVA — Operated by KUMAWAT ENTERPRISES, Jaipur, Rajasthan. All rights reserved.</div>
+        <div>Status: Coming Soon on Google Play Store</div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
