@@ -68,6 +68,7 @@
       align-items: center;
       justify-content: space-between;
       height: 72px;
+      gap: 12px;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -88,18 +89,20 @@
     .brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
     .brand-text p { font-size: 10px; color: var(--primary); font-weight: 700; letter-spacing: 0.8px; }
 
-    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 11px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       transition: all 0.2s ease;
       border: none;
@@ -107,6 +110,9 @@
 
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: #f0fdfa; }
 
     .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
@@ -131,23 +137,20 @@
     .hero-chip { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #1e293b; }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .coming-soon-tag {
+    .live-store-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #1e293b;
       padding: 11px 16px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       transition: all 0.2s ease;
     }
-    .coming-soon-tag:hover {
-      background: #fde68a;
-      transform: translateY(-1px);
-    }
+    .live-store-tag:hover { background: #1e293b; transform: translateY(-1px); }
 
     .hero-visual { position: relative; display: flex; justify-content: center; }
     .phone-mockup {
@@ -237,16 +240,37 @@
     .cat-card p { font-size: 13px; color: var(--muted); }
 
     .prop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .prop-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s ease; }
-    .prop-card:hover { transform: translateY(-4px); }
-    .prop-img-wrap { position: relative; height: 210px; background: #e2e8f0; }
-    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .prop-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .prop-reel-tag { position: absolute; bottom: 12px; right: 12px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
-    .prop-body { padding: 20px; }
+    .prop-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s ease; display: flex; flex-direction: column; }
+    .prop-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+    .prop-img-wrap { position: relative; height: 230px; background: #0f172a; overflow: hidden; }
+    .prop-img-wrap img, .prop-img-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prop-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; z-index: 2; }
+    .prop-reel-tag { position: absolute; bottom: 12px; right: 12px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; z-index: 2; cursor: pointer; }
+    .prop-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .prop-body h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--primary); }
+    .prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .prop-owner { font-size: 12px; color: #64748b; margin-bottom: 12px; }
+    .prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .prop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-sm { padding: 9px 12px; font-size: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; text-align: center; }
+    .btn-call { background: #0f766e; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+
+    .guest-banner {
+      background: #ccfbf1;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .step-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
@@ -267,6 +291,68 @@
     .footer-col a:hover { color: #5eead4; }
     .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #94a3b8; }
 
+    /* Modal Styles for Guest-to-Login Gate */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.28);
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: #475569;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .auth-form .field { margin-bottom: 14px; }
+    .status-msg { font-size: 12px; margin-top: 10px; padding: 8px 12px; border-radius: 8px; display: none; }
+    .status-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+    .status-msg.success { display: block; background: #dcfce7; color: #166534; }
+
     @media (max-width: 900px) {
       .hero-grid, .screens-grid, .prop-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -279,9 +365,7 @@
 <body>
 
   <div class="topbar">
-    <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer">
-      <span>LIVE NOW</span> MAANRIVA Android App is now LIVE on Google Play Store — Download Now • Jaipur's First 0% Commission Property Reels Platform 🇮🇳
-    </a>
+    <span>NOW LIVE</span> MAANRIVA Android App is officially LIVE on Google Play Store • Jaipur's First 0% Commission Property Reels Platform 🇮🇳
   </div>
 
   <header>
@@ -297,11 +381,14 @@
         <a href="#home">Home</a>
         <a href="#app-preview">App Preview</a>
         <a href="#categories">Property Types</a>
-        <a href="#listings">Explore Listings</a>
+        <a href="#listings">Live Listings</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📲 Download on Google Play</a>
+      <div class="nav-actions">
+        <button id="headerAuthBtn" onclick="openAuthModal('Header Login')" class="btn btn-outline">🔐 Login</button>
+        <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📲 Get App</a>
+      </div>
     </div>
   </header>
 
@@ -309,10 +396,10 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="badge-pill">🚀 Now Live in Jaipur • 0% Brokerage</a>
+          <div class="badge-pill">🚀 Now Live in Jaipur • 0% Brokerage</div>
           <h2>Find Your Next Property Here — With 30-Second Real Video Reels.</h2>
           <p class="lead">
-            Explore houses, flats, plots, and land listings in one place. Avoid fake photos and unwanted spam calls—search by your preferred Jaipur location and connect directly with owners and dealers.
+            Explore houses, flats, plots, and land listings in one place. Avoid fake photos and unwanted spam calls—browse freely as a guest and login only when you want to connect directly with owners and dealers.
           </p>
           <div class="hero-features">
             <div class="hero-chip">🎥 30-Sec Real Reels</div>
@@ -321,8 +408,8 @@
             <div class="hero-chip">🤝 0% Commission</div>
           </div>
           <div class="hero-actions">
-            <a href="#listings" class="btn btn-primary">Explore Properties →</a>
-            <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="coming-soon-tag">📲 Android App: Download on Google Play</a>
+            <a href="#listings" class="btn btn-primary">Explore Live Properties →</a>
+            <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="live-store-tag">▶ Download on Google Play</a>
           </div>
         </div>
 
@@ -337,24 +424,46 @@
         </div>
       </div>
 
-      <form class="search-box" onsubmit="event.preventDefault(); document.getElementById('listings').scrollIntoView();">
+      <form class="search-box" onsubmit="event.preventDefault(); filterLiveProperties();">
         <div class="field">
           <label>Property Type</label>
-          <select>
-            <option>All Types (House, Flat, Plot, Land)</option>
-            <option>House / Villa</option>
-            <option>Flat / Apartment</option>
-            <option>Plot</option>
-            <option>Land</option>
-            <option>Shop / Commercial</option>
+          <select id="filterType">
+            <option value="">All Types (House, Flat, Plot, Land)</option>
+            <option value="house">House / Villa</option>
+            <option value="flat">Flat / Apartment</option>
+            <option value="plot">Plot</option>
+            <option value="land">Land</option>
+            <option value="commercial">Shop / Commercial</option>
           </select>
         </div>
         <div class="field">
           <label>City / Jaipur Location</label>
-          <input type="text" placeholder="e.g., Mansarovar, Jagatpura, Vaishali Nagar..." />
+          <input type="text" id="filterLocation" placeholder="e.g., Mansarovar, Jagatpura, Vaishali Nagar..." />
         </div>
-        <button type="submit" class="btn btn-primary">Search →</button>
+        <button type="submit" class="btn btn-primary">Search Live →</button>
       </form>
+    </div>
+  </section>
+
+  <section id="listings" style="background:#f1f5f9;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">LIVE JAIPUR FEED</div>
+        <h3>Explore Live Property Reels</h3>
+        <p>Browse all properties freely as a Guest. Login is only required when you want to Call, WhatsApp, or contact a dealer directly.</p>
+      </div>
+
+      <div class="guest-banner">
+        <span id="guestStatusText">🔓 <strong>Browse as Guest Mode Active:</strong> Watch reels & check clear Lac/Cr rates without sharing your phone number.</span>
+        <button id="bannerAuthBtn" onclick="openAuthModal('Unlock Direct Contact')" class="btn btn-primary" style="padding:7px 14px; font-size:12px;">Login to Contact Dealers</button>
+      </div>
+
+      <div id="livePropertiesGrid" class="prop-grid">
+        <div style="grid-column: 1 / -1; text-align:center; padding:40px; background:#fff; border-radius:16px; border:1px solid var(--border);">
+          <p style="font-weight:700; color:#0f766e; font-size:16px;">⏳ Loading Live Jaipur Properties & 30s Reels...</p>
+          <p style="font-size:13px; color:#64748b; margin-top:6px;">Connecting to MAANRIVA live server (may take 2-3 seconds on first load).</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -362,7 +471,7 @@
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow" style="color:#5eead4;">MAANRIVA ANDROID APP SHOWCASE</div>
-        <h3>Inside the MAANRIVA App (<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:#5eead4; text-decoration:underline;">Download on Google Play</a>)</h3>
+        <h3>Inside the MAANRIVA App (Now Live)</h3>
         <p>Watch real Jaipur property reels using 'Browse as Guest' without sharing your phone number, and connect directly when ready.</p>
       </div>
 
@@ -383,6 +492,10 @@
           <p>Connect directly with the property dealer or owner with zero middleman fees.</p>
         </div>
       </div>
+
+      <div style="text-align:center; margin-top:36px;">
+        <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:16px; padding:14px 28px;">📲 Download MAANRIVA on Google Play Store</a>
+      </div>
     </div>
   </section>
 
@@ -395,85 +508,25 @@
       </div>
 
       <div class="cat-grid">
-        <div class="cat-card">
+        <div class="cat-card" onclick="quickCategoryFilter('house')" style="cursor:pointer;">
           <div class="cat-icon">🏠</div>
           <h4>House & Villa</h4>
           <p>Real video listings of independent houses and premium villas in Jaipur.</p>
         </div>
-        <div class="cat-card">
+        <div class="cat-card" onclick="quickCategoryFilter('flat')" style="cursor:pointer;">
           <div class="cat-icon">🏢</div>
           <h4>Flat & Apartment</h4>
           <p>Ready-to-move and under-construction 1, 2, 3 BHK & spacious apartments.</p>
         </div>
-        <div class="cat-card">
+        <div class="cat-card" onclick="quickCategoryFilter('plot')" style="cursor:pointer;">
           <div class="cat-icon">📐</div>
           <h4>Plots</h4>
           <p>JDA approved, residential, and high-growth investment plots.</p>
         </div>
-        <div class="cat-card">
+        <div class="cat-card" onclick="quickCategoryFilter('land')" style="cursor:pointer;">
           <div class="cat-icon">🌳</div>
           <h4>Land</h4>
           <p>Open land, farmhouse land, and commercial land opportunities.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="listings" style="background:#f1f5f9;">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-eyebrow">PROPERTY HIGHLIGHTS</div>
-        <h3>Featured Property Preview</h3>
-        <p>Watch live 30-second property reels from verified Jaipur brokers and owners on the <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:700; text-decoration:underline;">MAANRIVA Android App</a>.</p>
-      </div>
-
-      <div class="prop-grid">
-        <div class="prop-card">
-          <div class="prop-img-wrap">
-            <img src="screen1.jpg.jpeg" alt="Modern 3 BHK House" />
-            <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="prop-badge">Watch on App • Google Play</a>
-            <span class="prop-reel-tag">▶ 30s Reel</span>
-          </div>
-          <div class="prop-body">
-            <h4>Modern 3 BHK House</h4>
-            <div class="prop-loc">📍 Mansarovar / Jaipur, Rajasthan</div>
-            <div class="prop-meta">
-              <span>Clear Price (₹ Lac / Cr)</span>
-              <span>3 BHK · House</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="prop-card">
-          <div class="prop-img-wrap">
-            <img src="screen2.jpg.jpeg" alt="Premium Apartment" />
-            <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="prop-badge">Watch on App • Google Play</a>
-            <span class="prop-reel-tag">▶ 30s Reel</span>
-          </div>
-          <div class="prop-body">
-            <h4>Premium Apartment</h4>
-            <div class="prop-loc">📍 Jagatpura / Jaipur, Rajasthan</div>
-            <div class="prop-meta">
-              <span>Clear Price (₹ Lac / Cr)</span>
-              <span>2 BHK · Flat</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="prop-card">
-          <div class="prop-img-wrap">
-            <img src="screen3.jpg.jpeg" alt="Residential Plot" />
-            <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="prop-badge">Watch on App • Google Play</a>
-            <span class="prop-reel-tag">▶ 30s Reel</span>
-          </div>
-          <div class="prop-body">
-            <h4>Residential Plot</h4>
-            <div class="prop-loc">📍 Ajmer Road / Jaipur, Rajasthan</div>
-            <div class="prop-meta">
-              <span>Clear Price (₹ Lac / Cr)</span>
-              <span>Plot · Land</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -490,7 +543,7 @@
       <div class="steps-grid">
         <div class="step-card">
           <span class="step-num">01</span>
-          <h4>Choose Your Requirement</h4>
+          <h4>Browse as Guest First</h4>
           <p>Select house, flat, plot, or land—start browsing immediately in 'Browse as Guest' mode without entering your mobile number.</p>
         </div>
         <div class="step-card">
@@ -500,8 +553,8 @@
         </div>
         <div class="step-card">
           <span class="step-num">03</span>
-          <h4>Connect Directly (0% Commission)</h4>
-          <p>Like a property? Reach out directly via Call or WhatsApp right from the app with zero brokerage.</p>
+          <h4>Login & Connect Directly (0% Commission)</h4>
+          <p>Like a property? Login once to unlock direct Call & WhatsApp with the dealer or owner with zero brokerage.</p>
         </div>
       </div>
     </div>
@@ -511,11 +564,10 @@
     <div class="container">
       <div class="cta-box">
         <h3>Looking for Property in Jaipur or Are You a Dealer?</h3>
-        <p>MAANRIVA Android App is now LIVE on the Google Play Store. Download the app or write to us for inquiries and broker onboarding.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-          <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn" style="background:#f59e0b; color:#0f172a;">📲 Download on Google Play</a>
-          <a href="mailto:support@maanriva.com" class="btn" style="background:#fff; color:#0f766e;">✉️ support@maanriva.com</a>
-          <a href="mailto:maanriva895@gmail.com" class="btn" style="background:#fff; color:#0f766e;">✉️ maanriva895@gmail.com</a>
+        <p>MAANRIVA Android App is now LIVE on the Google Play Store with a 30-day free listing trial for Jaipur dealers and builders.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+          <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn" style="background:#f59e0b; color:#0f172a;">📲 Download App on Google Play</a>
+          <a href="mailto:support@maanriva.com" class="btn" style="background:#fff; color:#0f766e;">✉️ Email Us: support@maanriva.com</a>
         </div>
       </div>
     </div>
@@ -534,17 +586,16 @@
           <h5>Quick Links</h5>
           <ul>
             <li><a href="#home">Home</a></li>
+            <li><a href="#listings">Live Property Listings</a></li>
             <li><a href="#app-preview">App Screenshots</a></li>
-            <li><a href="#categories">Property Types</a></li>
-            <li><a href="#listings">Property Listings</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer">Download Android App</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h5>Support & Policies</h5>
           <ul>
-            <li><a href="mailto:support@maanriva.com">Contact Support (support@maanriva.com)</a></li>
-            <li><a href="mailto:maanriva895@gmail.com">Alternate Email (maanriva895@gmail.com)</a></li>
+            <li><a href="mailto:support@maanriva.com">Contact Us</a></li>
             <li><a href="#contact">Privacy Policy: We never sell user contact details</a></li>
             <li><a href="#contact">Terms & Conditions</a></li>
           </ul>
@@ -554,17 +605,440 @@
           <h5>Operated By (Firm Details)</h5>
           <p style="color:#fff; font-weight:700; margin-bottom:4px;">KUMAWAT ENTERPRISES</p>
           <p style="margin-bottom:8px;">📍 Jaipur, Rajasthan, India</p>
-          <p style="margin-bottom:4px;">✉️ <a href="mailto:support@maanriva.com" style="color:#5eead4;">support@maanriva.com</a></p>
-          <p>✉️ <a href="mailto:maanriva895@gmail.com" style="color:#5eead4;">maanriva895@gmail.com</a></p>
+          <p>✉️ <a href="mailto:support@maanriva.com" style="color:#5eead4;">support@maanriva.com</a></p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div>© 2026 MAANRIVA — Operated by KUMAWAT ENTERPRISES, Jaipur, Rajasthan. All rights reserved.</div>
-        <div>Status: <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:#5eead4; text-decoration:underline;">Live on Google Play Store</a></div>
+        <div>Status: <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:#5eead4; font-weight:700;">Live on Google Play Store</a></div>
       </div>
     </div>
   </footer>
+
+  <!-- Guest-to-Login Gate Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()">×</button>
+      <div class="badge-pill" style="margin-bottom:8px;">🔐 MAANRIVA Member Access</div>
+      <h3 style="font-size:21px; font-weight:800; margin-bottom:4px;">Login to Connect Directly</h3>
+      <p id="authTriggerReason" style="font-size:13px; color:var(--muted);">Guest browsing is free! Login once to view dealer contact & send direct Call/WhatsApp inquiries.</p>
+
+      <div class="auth-tabs">
+        <button id="tabEmail" class="auth-tab active" onclick="switchAuthTab('email')">Email & Password</button>
+        <button id="tabOtp" class="auth-tab" onclick="switchAuthTab('otp')">OTP Verification</button>
+      </div>
+
+      <!-- Tab 1: Email + Password Login -->
+      <form id="emailLoginForm" class="auth-form" onsubmit="handleEmailLogin(event)">
+        <div class="field">
+          <label>Registered Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" id="emailLoginBtn" class="btn btn-primary" style="width:100%;">Login Now →</button>
+      </form>
+
+      <!-- Tab 2: OTP Verification (Signup / Account OTP) -->
+      <form id="otpLoginForm" class="auth-form" style="display:none;" onsubmit="handleVerifyOtp(event)">
+        <div class="field">
+          <label>Registered Email or User ID</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="otpIdentifier" required placeholder="you@example.com" />
+            <button type="button" id="sendOtpBtn" onclick="handleSendOtp()" class="btn btn-outline" style="white-space:nowrap;">Send OTP</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Email OTP</label>
+          <input type="text" id="emailOtpInput" required placeholder="Enter 6-digit Email OTP" />
+        </div>
+        <div class="field">
+          <label>Phone OTP (Optional if configured)</label>
+          <input type="text" id="phoneOtpInput" placeholder="Enter Mobile OTP (Optional)" />
+        </div>
+        <button type="submit" id="verifyOtpBtn" class="btn btn-primary" style="width:100%;">Verify OTP & Login →</button>
+      </form>
+
+      <div id="authStatusMsg" class="status-msg"></div>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted);">
+        New user or broker? <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">Create Free Account on MAANRIVA App →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://property-app-backend-1.onrender.com";
+    let allListings = [];
+    let pendingAction = null;
+
+    // Check existing session on load
+    function getAuthUser() {
+      try {
+        const raw = localStorage.getItem("maanriva_user");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateAuthUI() {
+      const user = getAuthUser();
+      const headerBtn = document.getElementById("headerAuthBtn");
+      const bannerText = document.getElementById("guestStatusText");
+      const bannerBtn = document.getElementById("bannerAuthBtn");
+
+      if (user && (user.token || user.email || user.name)) {
+        const displayName = user.name || user.email || "Member";
+        headerBtn.textContent = "👤 " + displayName + " (Logout)";
+        headerBtn.onclick = logoutUser;
+        bannerText.innerHTML = "✅ <strong>Logged in as " + displayName + ":</strong> Direct Call & WhatsApp with Jaipur dealers is unlocked!";
+        bannerBtn.textContent = "Logout";
+        bannerBtn.onclick = logoutUser;
+      } else {
+        headerBtn.textContent = "🔐 Login";
+        headerBtn.onclick = () => openAuthModal("Header Login");
+        bannerText.innerHTML = "🔓 <strong>Browse as Guest Mode Active:</strong> Watch reels & check clear Lac/Cr rates without sharing your phone number.";
+        bannerBtn.textContent = "Login to Contact Dealers";
+        bannerBtn.onclick = () => openAuthModal("Unlock Direct Contact");
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("maanriva_user");
+      localStorage.removeItem("maanriva_token");
+      updateAuthUI();
+      renderListings(allListings);
+    }
+
+    // Fetch Live Properties and Reels in Guest Mode
+    async function loadLiveListings() {
+      const grid = document.getElementById("livePropertiesGrid");
+      let combined = [];
+
+      try {
+        const [propRes, reelRes] = await Promise.allSettled([
+          fetch(API_BASE + "/api/property/"),
+          fetch(API_BASE + "/api/reels/feed")
+        ]);
+
+        if (propRes.status === "fulfilled" && propRes.value.ok) {
+          const propJson = await propRes.value.json();
+          const list = Array.isArray(propJson) ? propJson : (propJson.data || []);
+          list.forEach(item => {
+            combined.push({
+              id: item._id || item.id || Math.random().toString(36).slice(2),
+              title: item.title || "Jaipur Property Listing",
+              price: item.price || "Price on Request",
+              location: [item.location, item.city, item.state].filter(Boolean).join(", ") || "Jaipur, Rajasthan",
+              image: (Array.isArray(item.images) && item.images[0]) || item.thumbnail || "screen1.jpg.jpeg",
+              video: item.reelsVideo || item.video || item.videoUrl || "",
+              ownerName: item.ownerName || "Verified Jaipur Partner",
+              ownerPhone: item.ownerPhone || "",
+              type: (item.propertyType || item.category || item.title || "").toLowerCase()
+            });
+          });
+        }
+
+        if (reelRes.status === "fulfilled" && reelRes.value.ok) {
+          const reelJson = await reelRes.value.json();
+          const reels = Array.isArray(reelJson) ? reelJson : (reelJson.data || []);
+          reels.forEach(r => {
+            combined.push({
+              id: r._id || r.id || Math.random().toString(36).slice(2),
+              title: r.title || r.caption || "30s Jaipur Property Reel",
+              price: r.price || "Clear Lac/Cr Rate",
+              location: [r.location, r.city, r.state].filter(Boolean).join(", ") || "Jaipur, Rajasthan",
+              image: r.thumbnailUrl || r.thumbnail || (Array.isArray(r.images) && r.images[0]) || "screen2.jpg.jpeg",
+              video: r.videoUrl || r.reelsVideo || r.video || "",
+              ownerName: r.ownerName || "MAANRIVA Partner",
+              ownerPhone: r.ownerPhone || "",
+              type: (r.propertyType || r.title || "").toLowerCase()
+            });
+          });
+        }
+      } catch (err) {
+        console.error("Live fetch error:", err);
+      }
+
+      if (combined.length === 0) {
+        // Fallback showcase items if server is waking up or empty
+        combined = [
+          {
+            id: "demo1",
+            title: "Modern 3 BHK House",
+            price: "Clear Price (₹ Lac / Cr)",
+            location: "Mansarovar, Jaipur, Rajasthan",
+            image: "screen1.jpg.jpeg",
+            video: "",
+            ownerName: "Jaipur Verified Partner",
+            ownerPhone: "",
+            type: "house"
+          },
+          {
+            id: "demo2",
+            title: "Premium 2 BHK Apartment",
+            price: "Clear Price (₹ Lac / Cr)",
+            location: "Jagatpura, Jaipur, Rajasthan",
+            image: "screen2.jpg.jpeg",
+            video: "",
+            ownerName: "Jaipur Verified Partner",
+            ownerPhone: "",
+            type: "flat"
+          },
+          {
+            id: "demo3",
+            title: "JDA Approved Residential Plot",
+            price: "Clear Price (₹ Lac / Cr)",
+            location: "Ajmer Road, Jaipur, Rajasthan",
+            image: "screen3.jpg.jpeg",
+            video: "",
+            ownerName: "Jaipur Verified Partner",
+            ownerPhone: "",
+            type: "plot"
+          }
+        ];
+      }
+
+      allListings = combined;
+      renderListings(allListings);
+    }
+
+    function renderListings(items) {
+      const grid = document.getElementById("livePropertiesGrid");
+      const user = getAuthUser();
+      const isLoggedIn = Boolean(user && (user.token || user.email || user.name));
+
+      if (!items.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; background:#fff; border-radius:16px;">No matching properties found for this filter. Try clearing the search box!</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const mediaHtml = item.video
+          ? `<video src="${item.video}" poster="${item.image}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+          : `<img src="${item.image}" alt="${item.title}" onerror="this.src='screen1.jpg.jpeg'" />`;
+
+        const badgeText = item.video ? "▶ Live 30s Reel" : "✔ Verified Listing";
+        const phoneClean = (item.ownerPhone || "").replace(/[^0-9]/g, "");
+
+        const actionButtons = isLoggedIn
+          ? (phoneClean
+              ? `<a href="tel:+91${phoneClean.slice(-10)}" class="btn-sm btn-call">📞 Call Dealer</a>
+                 <a href="https://wa.me/91${phoneClean.slice(-10)}?text=${encodeURIComponent('Hi, I saw your property "' + item.title + '" on MAANRIVA!')}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-wa">💬 WhatsApp</a>`
+              : `<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn-sm btn-call" style="grid-column:1/-1;">📲 View Contact in App</a>`)
+          : `<button onclick="requireLoginForAction('call', '${item.title.replace(/'/g, "")}', '${phoneClean}')" class="btn-sm btn-call">🔒 Login to Call</button>
+             <button onclick="requireLoginForAction('wa', '${item.title.replace(/'/g, "")}', '${phoneClean}')" class="btn-sm btn-wa">🔒 WhatsApp</button>`;
+
+        return `
+          <div class="prop-card">
+            <div class="prop-img-wrap">
+              ${mediaHtml}
+              <span class="prop-badge">${badgeText}</span>
+              <span class="prop-reel-tag">0% Commission</span>
+            </div>
+            <div class="prop-body">
+              <div>
+                <h4>${item.title}</h4>
+                <div class="prop-loc">📍 ${item.location}</div>
+                <div class="prop-owner">👤 ${item.ownerName}</div>
+              </div>
+              <div>
+                <div class="prop-meta">
+                  <span>${item.price}</span>
+                  <span>Direct Deal</span>
+                </div>
+                <div class="prop-actions">
+                  ${actionButtons}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterLiveProperties() {
+      const typeVal = document.getElementById("filterType").value.toLowerCase();
+      const locVal = document.getElementById("filterLocation").value.toLowerCase().trim();
+
+      const filtered = allListings.filter(item => {
+        const matchType = !typeVal || item.type.includes(typeVal) || item.title.toLowerCase().includes(typeVal);
+        const matchLoc = !locVal || item.location.toLowerCase().includes(locVal) || item.title.toLowerCase().includes(locVal);
+        return matchType && matchLoc;
+      });
+
+      renderListings(filtered);
+      document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickCategoryFilter(cat) {
+      document.getElementById("filterType").value = cat;
+      filterLiveProperties();
+    }
+
+    // Guest-to-Login Gate Trigger
+    function requireLoginForAction(actionType, title, phone) {
+      pendingAction = { actionType, title, phone };
+      openAuthModal('Login once to unlock direct dealer contact for "' + title + '"');
+    }
+
+    function openAuthModal(reason) {
+      document.getElementById("authTriggerReason").textContent = reason || "Guest browsing is free! Login once to connect directly with dealers.";
+      document.getElementById("authStatusMsg").className = "status-msg";
+      document.getElementById("authStatusMsg").textContent = "";
+      document.getElementById("authModal").classList.add("active");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("active");
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("tabEmail").classList.toggle("active", tab === "email");
+      document.getElementById("tabOtp").classList.toggle("active", tab === "otp");
+      document.getElementById("emailLoginForm").style.display = tab === "email" ? "block" : "none";
+      document.getElementById("otpLoginForm").style.display = tab === "otp" ? "block" : "none";
+      document.getElementById("authStatusMsg").className = "status-msg";
+    }
+
+    function showAuthStatus(msg, isError) {
+      const el = document.getElementById("authStatusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (isError ? "error" : "success");
+    }
+
+    function completeLoginSuccess(data, fallbackEmail) {
+      const userObj = data.user || data.data || {};
+      const token = data.token || userObj.token || "logged_in";
+      const saved = {
+        token: token,
+        id: userObj._id || userObj.id || data.userId || "",
+        name: userObj.name || userObj.fullName || "",
+        email: userObj.email || fallbackEmail || ""
+      };
+      localStorage.setItem("maanriva_user", JSON.stringify(saved));
+      localStorage.setItem("maanriva_token", token);
+      updateAuthUI();
+      renderListings(allListings);
+      showAuthStatus("✅ Login successful! Direct dealer contacts are now unlocked.", false);
+      setTimeout(() => {
+        closeAuthModal();
+      }, 900);
+    }
+
+    // 1. Email + Password Login Handler
+    async function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("emailLoginBtn");
+
+      btn.disabled = true;
+      btn.textContent = "Logging in...";
+      try {
+        const res = await fetch(API_BASE + "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          completeLoginSuccess(data, email);
+        } else {
+          showAuthStatus(data.message || "Invalid email or password. Please try again.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server waking up or network issue. Please try again in 5 seconds.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login Now →";
+      }
+    }
+
+    // 2. Send OTP Handler
+    async function handleSendOtp() {
+      const identifier = document.getElementById("otpIdentifier").value.trim();
+      if (!identifier) {
+        showAuthStatus("Please enter your registered Email or User ID first.", true);
+        return;
+      }
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      const payload = identifier.includes("@") ? { email: identifier } : { userId: identifier };
+
+      try {
+        const res = await fetch(API_BASE + "/api/auth/resend-signup-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          if (data.userId) {
+            document.getElementById("otpIdentifier").dataset.userId = data.userId;
+          }
+          showAuthStatus(data.message || "✅ OTP sent! Please check your email inbox/spam.", false);
+        } else {
+          showAuthStatus(data.message || "Could not send OTP. Please check your Email/User ID.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server connection issue. Please try again in 5 seconds.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send OTP";
+      }
+    }
+
+    // 3. Verify OTP Handler
+    async function handleVerifyOtp(e) {
+      e.preventDefault();
+      const identifier = document.getElementById("otpIdentifier").value.trim();
+      const storedUserId = document.getElementById("otpIdentifier").dataset.userId || "";
+      const emailOtp = document.getElementById("emailOtpInput").value.trim();
+      const phoneOtp = document.getElementById("phoneOtpInput").value.trim();
+      const btn = document.getElementById("verifyOtpBtn");
+
+      const payload = {
+        userId: storedUserId || (!identifier.includes("@") ? identifier : undefined),
+        email: identifier.includes("@") ? identifier : undefined,
+        emailOtp: emailOtp
+      };
+      if (phoneOtp) {
+        payload.phoneOtp = phoneOtp;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      try {
+        const res = await fetch(API_BASE + "/api/auth/verify-signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          completeLoginSuccess(data, identifier);
+        } else {
+          showAuthStatus(data.message || "Invalid or expired OTP. Please try again.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server connection issue. Please try again.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify OTP & Login →";
+      }
+    }
+
+    // Initialize on page load
+    updateAuthUI();
+    loadLiveListings();
+  </script>
 
 </body>
 </html>
