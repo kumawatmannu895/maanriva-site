@@ -360,6 +360,37 @@
       .nav-links { display: none; }
       .hero h2 { font-size: 28px; }
     }
+      /* Property Card Skeleton Shimmer Effect */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .skeleton-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.06) 75%);
+      background-size: 200% 100%;
+      animation: shimmerLoad 1.5s infinite linear;
+      border-radius: 8px;
+    }
+    .skeleton-video { height: 220px; width: 100%; margin-bottom: 12px; }
+    .skeleton-title { height: 18px; width: 75%; margin-bottom: 8px; }
+    .skeleton-price { height: 16px; width: 45%; margin-bottom: 12px; }
+    .skeleton-btn { height: 36px; width: 100%; border-radius: 8px; }
+
+    @keyframes shimmerLoad {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
   </style>
   <!-- MAANRIVA SEO Meta Tags -->
   <link rel="canonical" href="https://maanriva.com/" />
@@ -533,9 +564,28 @@
       </div>
 
       <div id="livePropertiesGrid" class="prop-grid">
-        <div style="grid-column: 1 / -1; text-align:center; padding:40px; background:#fff; border-radius:16px; border:1px solid var(--border);">
-          <p style="font-weight:700; color:#0f766e; font-size:16px;">⏳ Loading Live Jaipur Properties & 30s Reels...</p>
-          <p style="font-size:13px; color:#64748b; margin-top:6px;">Connecting to MAANRIVA live server (may take 2-3 seconds on first load).</p>
+        <div class="skeleton-grid">
+          <!-- Card 1 Skeleton -->
+          <div class="skeleton-card">
+            <div class="skeleton-box skeleton-video"></div>
+            <div class="skeleton-box skeleton-title"></div>
+            <div class="skeleton-box skeleton-price"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+          <!-- Card 2 Skeleton -->
+          <div class="skeleton-card">
+            <div class="skeleton-box skeleton-video"></div>
+            <div class="skeleton-box skeleton-title"></div>
+            <div class="skeleton-box skeleton-price"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+          <!-- Card 3 Skeleton -->
+          <div class="skeleton-card">
+            <div class="skeleton-box skeleton-video"></div>
+            <div class="skeleton-box skeleton-title"></div>
+            <div class="skeleton-box skeleton-price"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
         </div>
       </div>
     </div>
