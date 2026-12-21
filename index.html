@@ -255,6 +255,7 @@
     .btn-sm { padding: 9px 12px; font-size: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; text-align: center; }
     .btn-call { background: #0f766e; color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
+    .btn-share { background: #1c3d73; color: #fff; grid-column: 1 / -1; }
 
     .guest-banner {
       background: #ccfbf1;
@@ -362,11 +363,16 @@
     }
       /* Property Card Skeleton Shimmer Effect */
     .skeleton-grid {
+      grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
       margin-top: 20px;
       text-align: left;
+    }
+    @media (max-width: 900px) {
+      .skeleton-grid { grid-template-columns: 1fr; }
     }
     .skeleton-card {
       background: rgba(255, 255, 255, 0.04);
@@ -394,7 +400,14 @@
   </style>
   <!-- MAANRIVA SEO Meta Tags -->
   <link rel="canonical" href="https://maanriva.com/" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="MAANRIVA - KUMAWAT ENTERPRISES" />
+  <meta name="theme-color" content="#0f766e" />
+
+  <!-- Twitter / X Sharing Metadata -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MAANRIVA | Jaipur Property Reels App (0% Brokerage)" />
+  <meta name="twitter:description" content="Explore houses, flats, plots and land in Jaipur through short property video reels with transparent pricing." />
   <meta name="keywords" content="MAANRIVA, Jaipur property reels, zero brokerage property Jaipur, flats in Jaipur, plots in Jaipur, Mansarovar property, Jagatpura flats, Vaishali Nagar property" />
 
   <!-- Open Graph: Social Sharing -->
@@ -697,6 +710,21 @@
     </div>
   </section>
 
+<!-- Popular Jaipur Property Searches -->
+<section style="padding: 36px 20px; background: #ffffff; border-top: 1px solid #e2e8f0;">
+  <div class="container">
+    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 14px; color: #0f172a;">Popular Property Searches in Jaipur (0% Brokerage)</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="?area=Mansarovar#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Mansarovar'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">🏠 Houses &amp; Flats in Mansarovar, Jaipur</a>
+      <a href="?area=Jagatpura#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Jagatpura'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">🏢 Flats &amp; Plots in Jagatpura, Jaipur</a>
+      <a href="?area=Vaishali+Nagar#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Vaishali Nagar'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">🏡 Villas &amp; Apartments in Vaishali Nagar, Jaipur</a>
+      <a href="?area=Ajmer+Road#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Ajmer Road'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">📐 JDA Plots on Ajmer Road, Jaipur</a>
+      <a href="?area=Kalwar+Road#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Kalwar Road'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">🌳 Affordable Houses on Kalwar Road, Jaipur</a>
+      <a href="?area=Pratap+Nagar#listings" onclick="event.preventDefault(); document.getElementById('filterLocation').value='Pratap Nagar'; filterLiveProperties(); document.getElementById('listings').scrollIntoView();" class="hero-chip">🏢 Flats in Pratap Nagar, Jaipur</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding: 48px 20px; max-width: 900px; margin: 0 auto;">
   <h3 style="text-align:center; font-size:26px; font-weight:800; margin-bottom:24px;">Frequently Asked Questions (MAANRIVA Jaipur)</h3>
   <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:18px; margin-bottom:12px;">
@@ -956,7 +984,8 @@
       }
 
       allListings = combined;
-      renderListings(allListings);
+      // Apply the requested area/property from the URL after live listings load.
+      applyUrlFilters();
     }
 
     function renderListings(items) {
@@ -1005,6 +1034,7 @@
                 </div>
                 <div class="prop-actions">
                   ${actionButtons}
+                  <button type="button" class="btn-sm btn-share" onclick="copyDirectPropertyLink('${encodeURIComponent(String(item.id))}')">🔗 Direct Property Share Link</button>
                 </div>
               </div>
             </div>
@@ -1030,6 +1060,46 @@
     function quickCategoryFilter(cat) {
       document.getElementById("filterType").value = cat;
       filterLiveProperties();
+    }
+
+    // URL support: ?area=Mansarovar or ?property=LISTING_ID
+    // If no area/property is supplied, show Mansarovar listings by default.
+    function applyUrlFilters() {
+      const params = new URLSearchParams(window.location.search);
+      const propertyId = params.get("property");
+      const area = params.get("area") || "Mansarovar";
+      const typeInput = document.getElementById("filterType");
+      const locationInput = document.getElementById("filterLocation");
+
+      if (propertyId) {
+        const decodedId = propertyId;
+        const matchingProperty = allListings.filter(item => String(item.id) === decodedId);
+        locationInput.value = "";
+        renderListings(matchingProperty);
+      } else {
+        locationInput.value = area;
+        filterLiveProperties();
+      }
+    }
+
+    // Creates a shareable URL that opens this exact listing on MAANRIVA.
+    function copyDirectPropertyLink(encodedId) {
+      const propertyId = decodeURIComponent(encodedId);
+      const shareUrl = new URL(window.location.href);
+      shareUrl.search = "";
+      shareUrl.hash = "listings";
+      shareUrl.searchParams.set("property", propertyId);
+      const link = shareUrl.toString();
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(link).then(() => {
+          alert("Direct Property Share Link copied! Broker/customer ko WhatsApp par bhej sakte hain.");
+        }).catch(() => {
+          window.prompt("Copy this Direct Property Share Link:", link);
+        });
+      } else {
+        window.prompt("Copy this Direct Property Share Link:", link);
+      }
     }
 
     // Guest-to-Login Gate Trigger
