@@ -1043,7 +1043,7 @@
       }).join("");
     }
 
-    function filterLiveProperties() {
+    function filterLiveProperties(shouldScroll = true) {
       const typeVal = document.getElementById("filterType").value.toLowerCase();
       const locVal = document.getElementById("filterLocation").value.toLowerCase().trim();
 
@@ -1054,7 +1054,9 @@
       });
 
       renderListings(filtered);
-      document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+      if (shouldScroll) {
+        document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     function quickCategoryFilter(cat) {
@@ -1063,22 +1065,22 @@
     }
 
     // URL support: ?area=Mansarovar or ?property=LISTING_ID
-    // If no area/property is supplied, show Mansarovar listings by default.
     function applyUrlFilters() {
       const params = new URLSearchParams(window.location.search);
       const propertyId = params.get("property");
-      const area = params.get("area") || "Mansarovar";
-      const typeInput = document.getElementById("filterType");
+      const area = params.get("area");
       const locationInput = document.getElementById("filterLocation");
 
       if (propertyId) {
-        const decodedId = propertyId;
-        const matchingProperty = allListings.filter(item => String(item.id) === decodedId);
+        const matchingProperty = allListings.filter(item => String(item.id) === propertyId);
         locationInput.value = "";
-        renderListings(matchingProperty);
-      } else {
+        renderListings(matchingProperty.length ? matchingProperty : allListings);
+      } else if (area) {
         locationInput.value = area;
-        filterLiveProperties();
+        filterLiveProperties(false); // बिना अचानक स्क्रॉल किए फ़िल्टर दिखाए
+      } else {
+        locationInput.value = "";
+        renderListings(allListings); // होमपेज पर सारी लाइव प्रॉपर्टी दिखें
       }
     }
 
