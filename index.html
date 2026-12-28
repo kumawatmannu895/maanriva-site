@@ -252,10 +252,6 @@
     .prop-owner { font-size: 12px; color: #64748b; margin-bottom: 12px; }
     .prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
     .prop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .prop-desc { font-size: 13px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
-    .read-more-btn { background: none; border: none; color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer; padding: 0; margin-left: 4px; }
-    .btn-expand { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; z-index: 3; }
     .btn-sm { padding: 9px 12px; font-size: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; text-align: center; }
     .btn-call { background: #0f766e; color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
@@ -507,7 +503,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button id="headerAuthBtn" onclick="openMobileLogin()" class="btn btn-outline">🔐 Login</button>
+        <button id="headerAuthBtn" onclick="openAuthModal('Header Login')" class="btn btn-outline">🔐 Login</button>
         <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📲 Get App</a>
       </div>
     </div>
@@ -577,7 +573,7 @@
 
       <div class="guest-banner">
         <span id="guestStatusText">🔓 <strong>Browse as Guest Mode Active:</strong> Watch reels & check clear Lac/Cr rates without sharing your phone number.</span>
-        <button id="bannerAuthBtn" onclick="openMobileLogin()" class="btn btn-primary" style="padding:7px 14px; font-size:12px;">Login to Contact Dealers</button>
+        <button id="bannerAuthBtn" onclick="openAuthModal('Unlock Direct Contact')" class="btn btn-primary" style="padding:7px 14px; font-size:12px;">Login to Contact Dealers</button>
       </div>
 
       <div id="livePropertiesGrid" class="prop-grid">
@@ -800,74 +796,70 @@
     </div>
   </footer>
 
-  <!-- Fullscreen Video Popup Modal -->
-  <div id="videoLightboxModal" onclick="if(event.target===this) closeVideoLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:10001; align-items:center; justify-content:center; padding:16px;">
-    <div style="position:relative; width:100%; max-width:460px; background:#000; border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
-      <button type="button" onclick="closeVideoLightbox()" style="position:absolute; top:10px; right:12px; z-index:10; background:rgba(0,0,0,0.7); color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer;">×</button>
-      <div id="lightboxTitle" style="color:#fff; font-size:13px; font-weight:700; padding:12px 44px 10px 14px; background:#0f172a;"></div>
-      <video id="lightboxVideoPlayer" controls autoplay playsinline style="width:100%; max-height:78vh; display:block; background:#000;"></video>
-    </div>
-  </div>
+  <!-- Guest-to-Login Gate Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()">×</button>
+      <div class="badge-pill" style="margin-bottom:8px;">🔐 MAANRIVA Member Access</div>
+      <h3 style="font-size:21px; font-weight:800; margin-bottom:4px;">Login to Connect Directly</h3>
+      <p id="authTriggerReason" style="font-size:13px; color:var(--muted);">Guest browsing is free! Login once to view dealer contact & send direct Call/WhatsApp inquiries.</p>
 
-  <!-- Firebase SDKs for Real SMS OTP -->
-  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+      <div class="auth-tabs">
+        <button id="tabEmail" class="auth-tab active" onclick="switchAuthTab('email')">Email & Password</button>
+        <button id="tabOtp" class="auth-tab" onclick="switchAuthTab('otp')">OTP Verification</button>
+      </div>
 
-  <!-- MAANRIVA Mobile OTP Verified Contact Modal -->
-  <div id="quickContactModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:10000; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#fff; padding:22px; border-radius:14px; max-width:380px; width:100%; font-family:inherit; position:relative;">
-      <button type="button" onclick="closeQuickContact()" aria-label="Close" style="position:absolute; top:10px; right:12px; border:0; background:none; font-size:24px; cursor:pointer; color:#64748b;">×</button>
-      <h3 style="margin:0 24px 8px 0; color:#0f172a; font-size:19px;">Verify Mobile (0% Brokerage)</h3>
-      <p style="font-size:13px; color:#475569; margin:0 0 14px;">फर्जी कॉल्स रोकने के लिए अपना नाम और मोबाइल नंबर SMS OTP से वेरिफाई करें। आपका नंबर किसी अन्य एजेंट को नहीं दिया जाएगा।</p>
-
-      <!-- Step 1: Name & Phone -->
-      <form id="quickContactForm" onsubmit="sendWebPhoneOtp(event)">
-        <input type="text" id="leadName" maxlength="80" autocomplete="name" placeholder="Your Name (आपका नाम)" required style="width:100%; padding:11px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font:inherit;" />
-        <input type="tel" id="leadPhone" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile Number" required style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font:inherit;" />
-        <label style="display:flex; gap:8px; align-items:flex-start; font-size:11px; color:#475569; margin-bottom:14px; line-height:1.4;">
-          <input type="checkbox" id="leadConsent" required style="margin-top:2px;" />
-          I agree that MAANRIVA may share my verified number only with the dealer of the property I contact.
-        </label>
-        <div id="recaptcha-container"></div>
-        <button id="sendPhoneOtpBtn" type="submit" style="width:100%; padding:12px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Send SMS OTP →</button>
+      <!-- Tab 1: Email + Password Login -->
+      <form id="emailLoginForm" class="auth-form" onsubmit="handleEmailLogin(event)">
+        <div class="field">
+          <label>Registered Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" id="emailLoginBtn" class="btn btn-primary" style="width:100%;">Login Now →</button>
       </form>
 
-      <!-- Step 2: Enter 6-Digit OTP -->
-      <form id="verifyPhoneOtpForm" onsubmit="confirmWebPhoneOtp(event)" style="display:none;">
-        <p style="font-size:12px; color:#166534; font-weight:700; margin-bottom:10px;" id="otpSentInfo"></p>
-        <input type="text" id="webSmsOtpInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-Digit SMS OTP" required style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font:inherit; letter-spacing:3px; text-align:center; font-weight:700;" />
-        <button id="verifyPhoneOtpBtn" type="submit" style="width:100%; padding:12px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Verify & Connect Dealer →</button>
-        <button type="button" onclick="resetOtpModalSteps()" style="width:100%; margin-top:8px; padding:8px; background:none; border:none; color:#64748b; font-size:12px; cursor:pointer;">← Change Mobile Number</button>
+      <!-- Tab 2: OTP Verification (Signup / Account OTP) -->
+      <form id="otpLoginForm" class="auth-form" style="display:none;" onsubmit="handleVerifyOtp(event)">
+        <div class="field">
+          <label>Registered Email or User ID</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="otpIdentifier" required placeholder="you@example.com" />
+            <button type="button" id="sendOtpBtn" onclick="handleSendOtp()" class="btn btn-outline" style="white-space:nowrap;">Send OTP</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Email OTP</label>
+          <input type="text" id="emailOtpInput" required placeholder="Enter 6-digit Email OTP" />
+        </div>
+        <div class="field">
+          <label>Phone OTP (Optional if configured)</label>
+          <input type="text" id="phoneOtpInput" placeholder="Enter Mobile OTP (Optional)" />
+        </div>
+        <button type="submit" id="verifyOtpBtn" class="btn btn-primary" style="width:100%;">Verify OTP & Login →</button>
       </form>
 
-      <p id="quickContactStatus" role="status" style="font-size:12px; color:#b91c1c; margin:10px 0 0; display:none;"></p>
+      <div id="authStatusMsg" class="status-msg"></div>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted);">
+        New user or broker? <a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">Create Free Account on MAANRIVA App →</a>
+      </div>
     </div>
   </div>
 
   <script>
     const API_BASE = "https://property-app-backend-1.onrender.com";
     let allListings = [];
+    let pendingAction = null;
 
-    // Initialize Firebase for Web SMS OTP
-    const firebaseConfig = {
-      apiKey: "AIzaSyAkIqpo9ZyGQyQUz6XDwrlO2kn2WTd08DU",
-      authDomain: "maanriva-927da.firebaseapp.com",
-      projectId: "maanriva-927da",
-      storageBucket: "maanriva-927da.firebasestorage.app",
-      messagingSenderId: "710915643428",
-      appId: "1:710915643428:web:5d671fdcf1a775f7aea0b1",
-      measurementId: "G-FE29PV986D"
-    };
-    if (window.firebase && !firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-
-    // Login = mobile number verified by SMS OTP
+    // Check existing session on load
     function getAuthUser() {
       try {
-        const phone = localStorage.getItem("maanriva_verified_phone");
-        if (!phone || !/^[6-9][0-9]{9}$/.test(phone)) return null;
-        return { phone: phone, name: localStorage.getItem("maanriva_buyer_name") || "Verified Buyer" };
+        const raw = localStorage.getItem("maanriva_user");
+        return raw ? JSON.parse(raw) : null;
       } catch (e) {
         return null;
       }
@@ -879,28 +871,25 @@
       const bannerText = document.getElementById("guestStatusText");
       const bannerBtn = document.getElementById("bannerAuthBtn");
 
-      if (user) {
-        headerBtn.textContent = "👤 " + user.name + " (Logout)";
+      if (user && (user.token || user.email || user.name)) {
+        const displayName = user.name || user.email || "Member";
+        headerBtn.textContent = "👤 " + displayName + " (Logout)";
         headerBtn.onclick = logoutUser;
-        bannerText.innerHTML = "✅ <strong>Logged in as " + escapeListingHtml(user.name) + ":</strong> Direct Call & WhatsApp with Jaipur dealers is unlocked!";
+        bannerText.innerHTML = "✅ <strong>Logged in as " + displayName + ":</strong> Direct Call & WhatsApp with Jaipur dealers is unlocked!";
         bannerBtn.textContent = "Logout";
         bannerBtn.onclick = logoutUser;
       } else {
         headerBtn.textContent = "🔐 Login";
-        headerBtn.onclick = openMobileLogin;
+        headerBtn.onclick = () => openAuthModal("Header Login");
         bannerText.innerHTML = "🔓 <strong>Browse as Guest Mode Active:</strong> Watch reels & check clear Lac/Cr rates without sharing your phone number.";
         bannerBtn.textContent = "Login to Contact Dealers";
-        bannerBtn.onclick = openMobileLogin;
+        bannerBtn.onclick = () => openAuthModal("Unlock Direct Contact");
       }
     }
 
     function logoutUser() {
-      localStorage.removeItem("maanriva_verified_phone");
-      localStorage.removeItem("maanriva_buyer_name");
       localStorage.removeItem("maanriva_user");
       localStorage.removeItem("maanriva_token");
-      if (window.firebase) firebase.auth().signOut().catch(() => {});
-      webConfirmationResult = null;
       updateAuthUI();
       renderListings(allListings);
     }
@@ -929,7 +918,6 @@
               video: item.reelsVideo || item.video || item.videoUrl || "",
               ownerName: item.ownerName || "Verified Jaipur Partner",
               ownerPhone: item.ownerPhone || "",
-              description: item.description || item.details || "",
               type: (item.propertyType || item.category || item.title || "").toLowerCase()
             });
           });
@@ -948,7 +936,6 @@
               video: r.videoUrl || r.reelsVideo || r.video || "",
               ownerName: r.ownerName || "MAANRIVA Partner",
               ownerPhone: r.ownerPhone || "",
-              description: r.description || r.details || "",
               type: (r.propertyType || r.title || "").toLowerCase()
             });
           });
@@ -1001,107 +988,31 @@
       applyUrlFilters();
     }
 
-    function escapeListingHtml(value) {
-      return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-      });
-    }
-
-    function encodeListingJsValue(value) {
-      return encodeURIComponent(String(value == null ? "" : value)).replace(/'/g, "%27");
-    }
-
-    function openVideoLightbox(videoUrl, title) {
-      const modal = document.getElementById("videoLightboxModal");
-      const player = document.getElementById("lightboxVideoPlayer");
-      document.getElementById("lightboxTitle").textContent = title || "Property Video";
-      player.src = videoUrl;
-      modal.style.display = "flex";
-      player.play().catch(() => {});
-    }
-
-    function closeVideoLightbox() {
-      const modal = document.getElementById("videoLightboxModal");
-      const player = document.getElementById("lightboxVideoPlayer");
-      player.pause();
-      player.removeAttribute("src");
-      player.load();
-      modal.style.display = "none";
-    }
-
-    function toggleDesc(id) {
-      const shortEl = document.getElementById("desc-short-" + id);
-      const fullEl = document.getElementById("desc-full-" + id);
-      const btn = document.getElementById("desc-btn-" + id);
-      if (!shortEl || !fullEl || !btn) return;
-
-      if (fullEl.style.display === "none") {
-        shortEl.style.display = "none";
-        fullEl.style.display = "inline";
-        btn.textContent = "Read Less";
-      } else {
-        shortEl.style.display = "inline";
-        fullEl.style.display = "none";
-        btn.textContent = "Read More";
-      }
-    }
-
     function renderListings(items) {
       const grid = document.getElementById("livePropertiesGrid");
+      const user = getAuthUser();
+      const isLoggedIn = Boolean(user && (user.token || user.email || user.name));
 
       if (!items.length) {
         grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; background:#fff; border-radius:16px;">No matching properties found for this filter. Try clearing the search box!</div>';
         return;
       }
 
-      grid.innerHTML = items.map((item, index) => {
-        const itemId = String(item.id || ("listing-" + index)).replace(/[^a-zA-Z0-9_-]/g, "_");
-        const safeTitle = escapeListingHtml(item.title || "Jaipur Property Listing");
-        const safeLocation = escapeListingHtml(item.location || "Jaipur, Rajasthan");
-        const safeOwner = escapeListingHtml(item.ownerName || "MAANRIVA Partner");
-        const safePrice = escapeListingHtml(item.price || "Price on Request");
-        const safeImage = escapeListingHtml(item.image || "screen1.jpg.jpeg");
-        const videoUrl = String(item.video || "");
-        const encodedVideo = encodeListingJsValue(videoUrl);
-        const encodedTitle = encodeListingJsValue(item.title || "Property Video");
-
-        const mediaHtml = videoUrl
-          ? `<div style="position:relative; width:100%; height:100%; cursor:pointer;" onclick="openVideoLightbox(decodeURIComponent('${encodedVideo}'), decodeURIComponent('${encodedTitle}'))">
-               <img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='screen1.jpg.jpeg'" />
-               <div style="position:absolute; inset:0; background:rgba(15,23,42,0.28); display:flex; align-items:center; justify-content:center;">
-                 <span style="background:rgba(15,118,110,0.95); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶ Play Video</span>
-               </div>
-             </div>
-             <button type="button" class="btn-expand" onclick="openVideoLightbox(decodeURIComponent('${encodedVideo}'), decodeURIComponent('${encodedTitle}'))">⛶ बड़ा करें</button>`
-          : `<img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='screen1.jpg.jpeg'" />`;
-
-        const rawDesc = String(item.description || "").trim();
-        const safeDesc = escapeListingHtml(rawDesc);
-        let descHtml = "";
-        if (rawDesc.length > 95) {
-          const shortText = escapeListingHtml(rawDesc.slice(0, 95)) + "...";
-          descHtml = `<div class="prop-desc">
-            <span id="desc-short-${itemId}">${shortText}</span>
-            <span id="desc-full-${itemId}" style="display:none;">${safeDesc}</span>
-            <button type="button" id="desc-btn-${itemId}" class="read-more-btn" onclick="toggleDesc('${itemId}')">Read More</button>
-          </div>`;
-        } else if (rawDesc) {
-          descHtml = `<div class="prop-desc">${safeDesc}</div>`;
-        }
+      grid.innerHTML = items.map(item => {
+        const mediaHtml = item.video
+          ? `<video src="${item.video}" poster="${item.image}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+          : `<img src="${item.image}" alt="${item.title}" onerror="this.src='screen1.jpg.jpeg'" />`;
 
         const badgeText = item.video ? "▶ Live 30s Reel" : "✔ Verified Listing";
         const phoneClean = (item.ownerPhone || "").replace(/[^0-9]/g, "");
-        const isLoggedIn = Boolean(getAuthUser());
-        const contactData = encodeListingJsValue(JSON.stringify({
-          propId: item.id,
-          propTitle: item.title,
-          brokerName: item.ownerName,
-          brokerPhone: phoneClean
-        }));
-        const actionButtons = (isLoggedIn && !phoneClean)
-          ? `<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn-sm btn-call" style="grid-column:1/-1;">📲 View Contact in App</a>`
-          : `<button type="button" onclick="openQuickContactFromData('${contactData}', 'CALL')" class="btn-sm btn-call">${isLoggedIn ? "📞 Call Dealer" : "🔒 Login to Call"}</button>
-             <button type="button" onclick="openQuickContactFromData('${contactData}', 'WHATSAPP')" class="btn-sm btn-wa">${isLoggedIn ? "💬 WhatsApp" : "🔒 WhatsApp"}</button>`;
+
+        const actionButtons = isLoggedIn
+          ? (phoneClean
+              ? `<a href="tel:+91${phoneClean.slice(-10)}" class="btn-sm btn-call">📞 Call Dealer</a>
+                 <a href="https://wa.me/91${phoneClean.slice(-10)}?text=${encodeURIComponent('Hi, I saw your property "' + item.title + '" on MAANRIVA!')}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-wa">💬 WhatsApp</a>`
+              : `<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn-sm btn-call" style="grid-column:1/-1;">📲 View Contact in App</a>`)
+          : `<button onclick="requireLoginForAction('call', '${item.title.replace(/'/g, "")}', '${phoneClean}')" class="btn-sm btn-call">🔒 Login to Call</button>
+             <button onclick="requireLoginForAction('wa', '${item.title.replace(/'/g, "")}', '${phoneClean}')" class="btn-sm btn-wa">🔒 WhatsApp</button>`;
 
         return `
           <div class="prop-card">
@@ -1112,14 +1023,13 @@
             </div>
             <div class="prop-body">
               <div>
-                <h4>${safeTitle}</h4>
-                <div class="prop-loc">📍 ${safeLocation}</div>
-                <div class="prop-owner">👤 ${safeOwner}</div>
-                ${descHtml}
+                <h4>${item.title}</h4>
+                <div class="prop-loc">📍 ${item.location}</div>
+                <div class="prop-owner">👤 ${item.ownerName}</div>
               </div>
               <div>
                 <div class="prop-meta">
-                  <span>${safePrice}</span>
+                  <span>${item.price}</span>
                   <span>Direct Deal</span>
                 </div>
                 <div class="prop-actions">
@@ -1194,169 +1104,158 @@
       }
     }
 
-    let selectedQuickProperty = null;
-    let webConfirmationResult = null;
-    let pendingBuyerName = "";
-    let pendingBuyerPhone = "";
-
-    function resetOtpModalSteps() {
-      document.getElementById("quickContactForm").style.display = "block";
-      document.getElementById("verifyPhoneOtpForm").style.display = "none";
-      document.getElementById("quickContactStatus").style.display = "none";
+    // Guest-to-Login Gate Trigger
+    function requireLoginForAction(actionType, title, phone) {
+      pendingAction = { actionType, title, phone };
+      openAuthModal('Login once to unlock direct dealer contact for "' + title + '"');
     }
 
-    // Login from header/banner (no property selected)
-    function openMobileLogin() {
-      selectedQuickProperty = null;
-      resetOtpModalSteps();
-      document.getElementById("quickContactModal").style.display = "flex";
+    function openAuthModal(reason) {
+      document.getElementById("authTriggerReason").textContent = reason || "Guest browsing is free! Login once to connect directly with dealers.";
+      document.getElementById("authStatusMsg").className = "status-msg";
+      document.getElementById("authStatusMsg").textContent = "";
+      document.getElementById("authModal").classList.add("active");
     }
 
-    function openQuickContactFromData(encodedData, actionType) {
-      try {
-        selectedQuickProperty = { ...JSON.parse(decodeURIComponent(encodedData)), actionType };
-        if (!selectedQuickProperty.brokerPhone) {
-          alert("इस प्रॉपर्टी का डीलर मोबाइल नंबर उपलब्ध नहीं है।");
-          return;
-        }
-
-        // Agar mobile number pehle hi OTP se verify ho chuka hai to dubara OTP mat puchho
-        const verifiedPhone = localStorage.getItem("maanriva_verified_phone");
-        const verifiedName = localStorage.getItem("maanriva_buyer_name");
-        if (verifiedPhone && /^[6-9][0-9]{9}$/.test(verifiedPhone)) {
-          recordLeadAndConnect(verifiedName || "Verified Buyer", verifiedPhone);
-          return;
-        }
-
-        resetOtpModalSteps();
-        document.getElementById("quickContactModal").style.display = "flex";
-      } catch (err) {
-        alert("संपर्क जानकारी खोलने में समस्या हुई।");
-      }
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("active");
     }
 
-    function closeQuickContact() {
-      document.getElementById("quickContactModal").style.display = "none";
+    function switchAuthTab(tab) {
+      document.getElementById("tabEmail").classList.toggle("active", tab === "email");
+      document.getElementById("tabOtp").classList.toggle("active", tab === "otp");
+      document.getElementById("emailLoginForm").style.display = tab === "email" ? "block" : "none";
+      document.getElementById("otpLoginForm").style.display = tab === "otp" ? "block" : "none";
+      document.getElementById("authStatusMsg").className = "status-msg";
     }
 
-    function sendWebPhoneOtp(event) {
-      event.preventDefault();
-      const name = document.getElementById("leadName").value.trim();
-      const phone = document.getElementById("leadPhone").value.replace(/\D/g, "");
-      const consent = document.getElementById("leadConsent").checked;
-      const status = document.getElementById("quickContactStatus");
+    function showAuthStatus(msg, isError) {
+      const el = document.getElementById("authStatusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (isError ? "error" : "success");
+    }
 
-      if (!name || !/^[6-9][0-9]{9}$/.test(phone) || !consent) {
-        status.textContent = "कृपया सही नाम, 10 अंकों का मोबाइल नंबर और सहमति चुनें।";
-        status.style.display = "block";
-        return;
-      }
+    function completeLoginSuccess(data, fallbackEmail) {
+      const userObj = data.user || data.data || {};
+      const token = data.token || userObj.token || "logged_in";
+      const saved = {
+        token: token,
+        id: userObj._id || userObj.id || data.userId || "",
+        name: userObj.name || userObj.fullName || "",
+        email: userObj.email || fallbackEmail || ""
+      };
+      localStorage.setItem("maanriva_user", JSON.stringify(saved));
+      localStorage.setItem("maanriva_token", token);
+      updateAuthUI();
+      renderListings(allListings);
+      showAuthStatus("✅ Login successful! Direct dealer contacts are now unlocked.", false);
+      setTimeout(() => {
+        closeAuthModal();
+      }, 900);
+    }
 
-      if (!window.firebase) {
-        status.textContent = "OTP सेवा लोड नहीं हुई। कृपया पेज रीफ्रेश करें।";
-        status.style.display = "block";
-        return;
-      }
+    // 1. Email + Password Login Handler
+    async function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("emailLoginBtn");
 
-      pendingBuyerName = name;
-      pendingBuyerPhone = phone;
-      status.style.display = "none";
-
-      const btn = document.getElementById("sendPhoneOtpBtn");
       btn.disabled = true;
-      btn.textContent = "Sending OTP...";
-
-      if (!window.webRecaptchaVerifier) {
-        window.webRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", {
-          size: "invisible"
+      btn.textContent = "Logging in...";
+      try {
+        const res = await fetch(API_BASE + "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
         });
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          completeLoginSuccess(data, email);
+        } else {
+          showAuthStatus(data.message || "Invalid email or password. Please try again.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server waking up or network issue. Please try again in 5 seconds.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login Now →";
       }
-
-      firebase.auth().signInWithPhoneNumber("+91" + phone, window.webRecaptchaVerifier)
-        .then((confirmationResult) => {
-          webConfirmationResult = confirmationResult;
-          document.getElementById("quickContactForm").style.display = "none";
-          document.getElementById("verifyPhoneOtpForm").style.display = "block";
-          document.getElementById("otpSentInfo").textContent = "✅ +91" + phone + " पर 6-अंकों का SMS OTP भेजा गया है:";
-        })
-        .catch((err) => {
-          if (window.webRecaptchaVerifier) {
-            window.webRecaptchaVerifier.clear();
-            window.webRecaptchaVerifier = null;
-            document.getElementById("recaptcha-container").innerHTML = "";
-          }
-          status.textContent = "OTP भेजने में समस्या: " + err.message;
-          status.style.display = "block";
-        })
-        .finally(() => {
-          btn.disabled = false;
-          btn.textContent = "Send SMS OTP →";
-        });
     }
 
-    function confirmWebPhoneOtp(event) {
-      event.preventDefault();
-      const code = document.getElementById("webSmsOtpInput").value.trim();
-      const status = document.getElementById("quickContactStatus");
-      const btn = document.getElementById("verifyPhoneOtpBtn");
-
-      if (!webConfirmationResult || code.length < 6) {
-        status.textContent = "कृपया 6-अंकों का सही OTP दर्ज करें।";
-        status.style.display = "block";
+    // 2. Send OTP Handler
+    async function handleSendOtp() {
+      const identifier = document.getElementById("otpIdentifier").value.trim();
+      if (!identifier) {
+        showAuthStatus("Please enter your registered Email or User ID first.", true);
         return;
+      }
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      const payload = identifier.includes("@") ? { email: identifier } : { userId: identifier };
+
+      try {
+        const res = await fetch(API_BASE + "/api/auth/resend-signup-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          if (data.userId) {
+            document.getElementById("otpIdentifier").dataset.userId = data.userId;
+          }
+          showAuthStatus(data.message || "✅ OTP sent! Please check your email inbox/spam.", false);
+        } else {
+          showAuthStatus(data.message || "Could not send OTP. Please check your Email/User ID.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server connection issue. Please try again in 5 seconds.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send OTP";
+      }
+    }
+
+    // 3. Verify OTP Handler
+    async function handleVerifyOtp(e) {
+      e.preventDefault();
+      const identifier = document.getElementById("otpIdentifier").value.trim();
+      const storedUserId = document.getElementById("otpIdentifier").dataset.userId || "";
+      const emailOtp = document.getElementById("emailOtpInput").value.trim();
+      const phoneOtp = document.getElementById("phoneOtpInput").value.trim();
+      const btn = document.getElementById("verifyOtpBtn");
+
+      const payload = {
+        userId: storedUserId || (!identifier.includes("@") ? identifier : undefined),
+        email: identifier.includes("@") ? identifier : undefined,
+        emailOtp: emailOtp
+      };
+      if (phoneOtp) {
+        payload.phoneOtp = phoneOtp;
       }
 
       btn.disabled = true;
       btn.textContent = "Verifying...";
-
-      webConfirmationResult.confirm(code)
-        .then(() => {
-          localStorage.setItem("maanriva_buyer_name", pendingBuyerName);
-          localStorage.setItem("maanriva_verified_phone", pendingBuyerPhone);
-          closeQuickContact();
-          document.getElementById("webSmsOtpInput").value = "";
-          updateAuthUI();
-          renderListings(allListings);
-          recordLeadAndConnect(pendingBuyerName, pendingBuyerPhone);
-        })
-        .catch(() => {
-          status.textContent = "गलत OTP! कृपया SMS में आया सही कोड डालें।";
-          status.style.display = "block";
-        })
-        .finally(() => {
-          btn.disabled = false;
-          btn.textContent = "Verify & Connect Dealer →";
+      try {
+        const res = await fetch(API_BASE + "/api/auth/verify-signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-    }
-
-    function recordLeadAndConnect(buyerName, buyerPhone) {
-      if (!selectedQuickProperty) return;
-      const brokerPhone = String(selectedQuickProperty.brokerPhone).replace(/\D/g, "").slice(-10);
-
-      const payload = {
-        buyerName: buyerName,
-        buyerPhone: buyerPhone,
-        propertyTitle: selectedQuickProperty.propTitle || "",
-        propertyId: String(selectedQuickProperty.propId || ""),
-        brokerName: selectedQuickProperty.brokerName || "",
-        brokerPhone: brokerPhone,
-        actionType: selectedQuickProperty.actionType
-      };
-
-      fetch(API_BASE + "/api/track-web-call", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).catch(() => {});
-
-      if (payload.actionType === "WHATSAPP") {
-        const message = encodeURIComponent(
-          `Hi ${payload.brokerName}, I saw your property "${payload.propertyTitle}" on MAANRIVA (maanriva.com) and want more details.`
-        );
-        window.location.href = `https://wa.me/91${brokerPhone}?text=${message}`;
-      } else {
-        window.location.href = `tel:+91${brokerPhone}`;
+        const data = await res.json();
+        if (res.ok && (data.success !== false)) {
+          completeLoginSuccess(data, identifier);
+        } else {
+          showAuthStatus(data.message || "Invalid or expired OTP. Please try again.", true);
+        }
+      } catch (err) {
+        showAuthStatus("Server connection issue. Please try again.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify OTP & Login →";
       }
     }
 
