@@ -252,6 +252,7 @@
     .prop-owner { font-size: 12px; color: #64748b; margin-bottom: 12px; }
     .prop-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
     .prop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
     .prop-desc { font-size: 13px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
     .read-more-btn { background: none; border: none; color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer; padding: 0; margin-left: 4px; }
     .btn-expand { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; z-index: 3; }
@@ -802,29 +803,9 @@
   <!-- Fullscreen Video Popup Modal -->
   <div id="videoLightboxModal" onclick="if(event.target===this) closeVideoLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:10001; align-items:center; justify-content:center; padding:16px;">
     <div style="position:relative; width:100%; max-width:460px; background:#000; border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
-      <button type="button" onclick="closeVideoLightbox()" aria-label="Close video" style="position:absolute; top:10px; right:12px; z-index:10; background:rgba(0,0,0,0.7); color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer;">×</button>
+      <button type="button" onclick="closeVideoLightbox()" style="position:absolute; top:10px; right:12px; z-index:10; background:rgba(0,0,0,0.7); color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer;">×</button>
       <div id="lightboxTitle" style="color:#fff; font-size:13px; font-weight:700; padding:12px 44px 10px 14px; background:#0f172a;"></div>
       <video id="lightboxVideoPlayer" controls autoplay playsinline style="width:100%; max-height:78vh; display:block; background:#000;"></video>
-    </div>
-  </div>
-
-  <!-- MAANRIVA Quick Contact Lead Modal -->
-  <div id="quickContactModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:10000; align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#fff; padding:22px; border-radius:14px; max-width:380px; width:100%; font-family:inherit; position:relative;">
-      <button type="button" onclick="closeQuickContact()" aria-label="Close" style="position:absolute; top:10px; right:12px; border:0; background:none; font-size:24px; cursor:pointer; color:#64748b;">×</button>
-      <h3 style="margin:0 24px 8px 0; color:#0f172a; font-size:19px;">Connect Directly (0% Brokerage)</h3>
-      <p style="font-size:13px; color:#475569; margin:0 0 14px;">अपना नाम और मोबाइल नंबर डालें। इसके बाद डीलर से Call या WhatsApp पर जुड़ें।</p>
-      <form id="quickContactForm" onsubmit="submitQuickContact(event)">
-        <input type="text" id="leadName" maxlength="80" autocomplete="name" placeholder="Your Name (आपका नाम)" required style="width:100%; padding:11px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font:inherit;" />
-        <input type="tel" id="leadPhone" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile Number" required style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; font:inherit;" />
-        <label style="display:flex; gap:8px; align-items:flex-start; font-size:11px; color:#475569; margin-bottom:14px; line-height:1.4;">
-          <input type="checkbox" id="leadConsent" required style="margin-top:2px;" />
-          I agree that MAANRIVA may share my contact details with this property's dealer to respond to my enquiry.
-        </label>
-        <button id="quickContactSubmitBtn" type="submit" style="width:100%; padding:12px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Continue to Dealer →</button>
-        <button type="button" onclick="closeQuickContact()" style="width:100%; margin-top:8px; padding:10px; background:none; border:none; color:#64748b; cursor:pointer;">Cancel</button>
-        <p id="quickContactStatus" role="status" style="font-size:12px; color:#b91c1c; margin:8px 0 0; display:none;"></p>
-      </form>
     </div>
   </div>
 
@@ -926,13 +907,6 @@
       renderListings(allListings);
     }
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        const videoModal = document.getElementById("videoLightboxModal");
-        if (videoModal && videoModal.style.display === "flex") closeVideoLightbox();
-      }
-    });
-
     // Fetch Live Properties and Reels in Guest Mode
     async function loadLiveListings() {
       const grid = document.getElementById("livePropertiesGrid");
@@ -1031,8 +1005,12 @@
 
     function escapeListingHtml(value) {
       return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
       });
+    }
+
+    function encodeListingJsValue(value) {
+      return encodeURIComponent(String(value == null ? "" : value)).replace(/'/g, "%27");
     }
 
     function openVideoLightbox(videoUrl, title) {
@@ -1078,57 +1056,55 @@
         return;
       }
 
-      grid.innerHTML = items.map(item => {
-        const videoUrl = String(item.video || "");
-        const titleText = String(item.title || "Jaipur Property Listing");
-        const safeVideo = escapeListingHtml(videoUrl);
-        const safeImage = escapeListingHtml(item.image || "screen1.jpg.jpeg");
-        const safeTitle = escapeListingHtml(titleText);
+      grid.innerHTML = items.map((item, index) => {
+        const itemId = String(item.id || ("listing-" + index)).replace(/[^a-zA-Z0-9_-]/g, "_");
+        const safeTitle = escapeListingHtml(item.title || "Jaipur Property Listing");
         const safeLocation = escapeListingHtml(item.location || "Jaipur, Rajasthan");
-        const safeOwner = escapeListingHtml(item.ownerName || "Verified Jaipur Partner");
+        const safeOwner = escapeListingHtml(item.ownerName || "MAANRIVA Partner");
         const safePrice = escapeListingHtml(item.price || "Price on Request");
-        const encodedVideo = encodeURIComponent(videoUrl);
-        const encodedTitle = encodeURIComponent(titleText);
-        const encodedId = encodeURIComponent(String(item.id || ""));
-        const imageHtml = `<img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='screen1.jpg.jpeg'" />`;
+        const safeImage = escapeListingHtml(item.image || "screen1.jpg.jpeg");
+        const videoUrl = String(item.video || "");
+        const encodedVideo = encodeListingJsValue(videoUrl);
+        const encodedTitle = encodeListingJsValue(item.title || "Property Video");
 
         const mediaHtml = videoUrl
           ? `<div style="position:relative; width:100%; height:100%; cursor:pointer;" onclick="openVideoLightbox(decodeURIComponent('${encodedVideo}'), decodeURIComponent('${encodedTitle}'))">
-               ${imageHtml}
+               <img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='screen1.jpg.jpeg'" />
                <div style="position:absolute; inset:0; background:rgba(15,23,42,0.28); display:flex; align-items:center; justify-content:center;">
                  <span style="background:rgba(15,118,110,0.95); color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶ Play Video</span>
                </div>
              </div>
-             <button type="button" class="btn-expand" onclick="event.stopPropagation(); openVideoLightbox(decodeURIComponent('${encodedVideo}'), decodeURIComponent('${encodedTitle}'))">⛶ बड़ा करें</button>`
-          : imageHtml;
+             <button type="button" class="btn-expand" onclick="openVideoLightbox(decodeURIComponent('${encodedVideo}'), decodeURIComponent('${encodedTitle}'))">⛶ बड़ा करें</button>`
+          : `<img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='screen1.jpg.jpeg'" />`;
 
         const rawDesc = String(item.description || "").trim();
         const safeDesc = escapeListingHtml(rawDesc);
-        const shortDesc = escapeListingHtml(rawDesc.slice(0, 95) + "...");
         let descHtml = "";
         if (rawDesc.length > 95) {
+          const shortText = escapeListingHtml(rawDesc.slice(0, 95)) + "...";
           descHtml = `<div class="prop-desc">
-            <span id="desc-short-${encodedId}">${shortDesc}</span>
-            <span id="desc-full-${encodedId}" style="display:none;">${safeDesc}</span>
-            <button type="button" id="desc-btn-${encodedId}" class="read-more-btn" onclick="toggleDesc('${encodedId}')">Read More</button>
+            <span id="desc-short-${itemId}">${shortText}</span>
+            <span id="desc-full-${itemId}" style="display:none;">${safeDesc}</span>
+            <button type="button" id="desc-btn-${itemId}" class="read-more-btn" onclick="toggleDesc('${itemId}')">Read More</button>
           </div>`;
         } else if (rawDesc) {
           descHtml = `<div class="prop-desc">${safeDesc}</div>`;
         }
 
-        const badgeText = videoUrl ? "▶ Live 30s Reel" : "✔ Verified Listing";
-        const phoneClean = String(item.ownerPhone || "").replace(/[^0-9]/g, "");
+        const badgeText = item.video ? "▶ Live 30s Reel" : "✔ Verified Listing";
+        const phoneClean = (item.ownerPhone || "").replace(/[^0-9]/g, "");
+        const safePhone = escapeListingHtml(phoneClean);
+        const encodedItemTitle = encodeListingJsValue(item.title || "");
 
-        const quickContactData = encodeURIComponent(JSON.stringify({
-          propId: item.id,
-          propTitle: titleText,
-          brokerName: item.ownerName || "",
-          brokerPhone: item.ownerPhone || ""
-        }));
-        const actionButtons = phoneClean
-          ? `<button type="button" onclick="openQuickContactFromData('${quickContactData}', 'CALL')" class="btn-sm btn-call">📞 Call Now</button>
-             <button type="button" onclick="openQuickContactFromData('${quickContactData}', 'WHATSAPP')" class="btn-sm btn-wa">💬 WhatsApp</button>`
-          : `<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn-sm btn-call" style="grid-column:1/-1;">📲 View Contact in App</a>`;
+        const user = getAuthUser();
+        const isLoggedIn = Boolean(user && (user.token || user.email || user.name));
+        const actionButtons = isLoggedIn
+          ? (phoneClean
+              ? `<a href="tel:+91${safePhone.slice(-10)}" class="btn-sm btn-call">📞 Call Dealer</a>
+                 <a href="https://wa.me/91${safePhone.slice(-10)}?text=${encodeURIComponent('Hi, I saw your property on MAANRIVA!')}" target="_blank" rel="noopener noreferrer" class="btn-sm btn-wa">💬 WhatsApp</a>`
+              : `<a href="https://play.google.com/store/apps/details?id=com.maanriva.app" target="_blank" rel="noopener noreferrer" class="btn-sm btn-call" style="grid-column:1/-1;">📲 View Contact in App</a>`)
+          : `<button type="button" onclick="requireLoginForAction('call', decodeURIComponent('${encodedItemTitle}'), '${safePhone}')" class="btn-sm btn-call">🔒 Login to Call</button>
+             <button type="button" onclick="requireLoginForAction('wa', decodeURIComponent('${encodedItemTitle}'), '${safePhone}')" class="btn-sm btn-wa">🔒 WhatsApp</button>`;
 
         return `
           <div class="prop-card">
@@ -1151,7 +1127,7 @@
                 </div>
                 <div class="prop-actions">
                   ${actionButtons}
-                  <button type="button" class="btn-sm btn-share" onclick="copyDirectPropertyLink('${encodedId}')">🔗 Direct Property Share Link</button>
+                  <button type="button" class="btn-sm btn-share" onclick="copyDirectPropertyLink('${encodeURIComponent(String(item.id))}')">🔗 Direct Property Share Link</button>
                 </div>
               </div>
             </div>
@@ -1375,110 +1351,6 @@
         btn.textContent = "Verify OTP & Login →";
       }
     }
-
-
-    // MAANRIVA Quick Contact: collect buyer details, record the enquiry, then open Call/WhatsApp.
-    let selectedQuickProperty = null;
-
-    function openQuickContactFromData(encodedData, actionType) {
-      try {
-        selectedQuickProperty = { ...JSON.parse(decodeURIComponent(encodedData)), actionType };
-        if (!selectedQuickProperty.brokerPhone) {
-          alert("इस प्रॉपर्टी का डीलर मोबाइल नंबर उपलब्ध नहीं है।");
-          return;
-        }
-
-        const savedName = localStorage.getItem("maanriva_buyer_name") || "";
-        const savedPhone = localStorage.getItem("maanriva_buyer_phone") || "";
-        document.getElementById("leadName").value = savedName;
-        document.getElementById("leadPhone").value = savedPhone;
-        document.getElementById("leadConsent").checked = false;
-        document.getElementById("quickContactStatus").style.display = "none";
-        document.getElementById("quickContactModal").style.display = "flex";
-      } catch (err) {
-        console.error("Quick contact data error:", err);
-        alert("संपर्क जानकारी खोलने में समस्या हुई। कृपया दोबारा कोशिश करें।");
-      }
-    }
-
-    function closeQuickContact() {
-      document.getElementById("quickContactModal").style.display = "none";
-    }
-
-    function submitQuickContact(event) {
-      event.preventDefault();
-      if (!selectedQuickProperty) return;
-
-      const name = document.getElementById("leadName").value.trim();
-      const phone = document.getElementById("leadPhone").value.replace(/\D/g, "");
-      const consent = document.getElementById("leadConsent").checked;
-      const status = document.getElementById("quickContactStatus");
-
-      if (!name) {
-        status.textContent = "कृपया अपना नाम दर्ज करें।";
-        status.style.display = "block";
-        return;
-      }
-      if (!/^[6-9][0-9]{9}$/.test(phone)) {
-        status.textContent = "कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।";
-        status.style.display = "block";
-        return;
-      }
-      if (!consent) {
-        status.textContent = "आगे बढ़ने के लिए contact-sharing consent देना जरूरी है।";
-        status.style.display = "block";
-        return;
-      }
-
-      localStorage.setItem("maanriva_buyer_name", name);
-      localStorage.setItem("maanriva_buyer_phone", phone);
-
-      const brokerPhone = String(selectedQuickProperty.brokerPhone).replace(/\D/g, "").slice(-10);
-      if (brokerPhone.length !== 10) {
-        status.textContent = "डीलर का मोबाइल नंबर सही उपलब्ध नहीं है।";
-        status.style.display = "block";
-        return;
-      }
-
-      const payload = {
-        buyerName: name,
-        buyerPhone: phone,
-        propertyTitle: selectedQuickProperty.propTitle || "",
-        propertyId: String(selectedQuickProperty.propId || ""),
-        brokerName: selectedQuickProperty.brokerName || "",
-        brokerPhone: brokerPhone,
-        actionType: selectedQuickProperty.actionType
-      };
-
-      const submitBtn = document.getElementById("quickContactSubmitBtn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Connecting...";
-
-      // keepalive helps the tracking request complete while the browser opens the dialer/app.
-      fetch(API_BASE + "/api/track-web-call", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).catch(err => console.error("Lead tracking request failed:", err));
-
-      closeQuickContact();
-      if (payload.actionType === "WHATSAPP") {
-        const message = encodeURIComponent(
-          `Hi ${payload.brokerName}, I saw your property "${payload.propertyTitle}" on MAANRIVA (maanriva.com) and want more details.`
-        );
-        window.location.href = `https://wa.me/91${brokerPhone}?text=${message}`;
-      } else {
-        window.location.href = `tel:+91${brokerPhone}`;
-      }
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Continue to Dealer →";
-    }
-
-    document.getElementById("quickContactModal").addEventListener("click", function(event) {
-      if (event.target === this) closeQuickContact();
-    });
 
     // Initialize on page load
     updateAuthUI();
