@@ -832,10 +832,10 @@
         return;
       }
 
-      grid.innerHTML = items.map((item, index) => {
+       grid.innerHTML = items.map((item, index) => {
         const mediaHtml = item.video
-          ? `<video src="${item.video}" poster="${item.image}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-          : `<img src="${item.image}" alt="${item.title}" onerror="this.src='screen1.jpg.jpeg'" />`;
+          ? `<video src="${item.video}" poster="${item.image}" controls playsinline preload="none"></video>`
+          : `<img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='screen1.jpg.jpeg'" />`;
 
         const badgeText = item.video ? "▶ Live 30s Reel" : "✔ Verified Listing";
         const fullDescription = String(item.description || "").replace(/\s+/g, " ").trim();
